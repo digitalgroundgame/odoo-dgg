@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_political_issue_tracker_root" name="Political Tracker" sequence="10"/>
+
+    <menuitem
+        id="menu_political_issue"
+        name="Issues"
+        parent="political_issue_tracker.menu_political_issue_tracker_root"
+        action="political_issue_tracker.action_political_issue"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_political_representative"
+        name="Representatives"
+        parent="political_issue_tracker.menu_political_issue_tracker_root"
+        action="political_issue_tracker.action_political_representative"
+        sequence="20"
+    />
+</odoo>

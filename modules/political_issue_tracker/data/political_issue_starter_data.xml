@@ -1,0 +1,1816 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="political_issue_voting_access" model="x_political.issue">
+        <field name="x_name">Voting Access</field>
+        <field name="x_why_it_matters_video_url">https://www.youtube.com/watch?v=K4TOrB7at0Y</field>
+        <field name="x_why_it_matters_html"><![CDATA[
+<p>Voting access shapes who can participate in elections and how easy it is for communities to make their voices heard.</p>
+        ]]></field>
+    </record>
+
+    <record id="political_issue_data_privacy" model="x_political.issue">
+        <field name="x_name">Consumer Data Privacy</field>
+        <field name="x_why_it_matters_video_url">https://www.youtube.com/watch?v=K4TOrB7at0Y</field>
+        <field name="x_why_it_matters_html"><![CDATA[
+<p>Privacy policy determines how personal data is collected, shared, and protected across the services people use every day.</p>
+        ]]></field>
+    </record>
+
+    <record id="political_issue_action_voting_call" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_title">Call your representative</field>
+        <field name="x_body_html"><![CDATA[
+<p>Call the district office and ask for a public statement on expanding early voting and mail ballot access.</p>
+        ]]></field>
+        <field name="x_link_title">Find contact information</field>
+        <field name="x_link_url">https://www.house.gov/representatives/find-your-representative</field>
+    </record>
+
+    <record id="political_issue_action_voting_share" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_title">Share registration resources</field>
+        <field name="x_body_html"><![CDATA[
+<p>Post voter registration and polling-place information in community spaces where local residents already look for updates.</p>
+        ]]></field>
+        <field name="x_link_title">Official voter resources</field>
+        <field name="x_link_url">https://vote.gov/</field>
+    </record>
+
+    <record id="political_issue_action_privacy_call" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_title">Request a public position</field>
+        <field name="x_body_html"><![CDATA[
+<p>Ask for a position on clear opt-out rules, data minimization, and stronger enforcement for privacy violations.</p>
+        ]]></field>
+        <field name="x_link_title">Find contact information</field>
+        <field name="x_link_url">https://www.house.gov/representatives/find-your-representative</field>
+    </record>
+
+    <record id="political_issue_action_privacy_write" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_title">Submit a written comment</field>
+        <field name="x_body_html"><![CDATA[
+<p>Write a short note explaining how weak privacy protections affect your work, school, or family life.</p>
+        ]]></field>
+        <field name="x_link_title">Learn more about privacy rights</field>
+        <field name="x_link_url">https://www.consumer.ftc.gov/articles/protecting-your-personal-information</field>
+    </record>
+
+    <record id="political_representative_jordan_lee" model="x_political.representative">
+        <field name="x_name">Jordan Lee</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">12</field>
+    </record>
+
+    <record id="political_representative_avery_carter" model="x_political.representative">
+        <field name="x_name">Avery Carter</field>
+        <field name="x_party">republican</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">7</field>
+    </record>
+
+    <record id="political_representative_taylor_brooks" model="x_political.representative">
+        <field name="x_name">Taylor Brooks</field>
+        <field name="x_party">independent</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">10</field>
+    </record>
+
+    <record id="political_issue_position_voting_lee" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_jordan_lee"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Expanded ballot access makes participation more practical for working families.</field>
+        <field name="x_quote_attribution">Town hall remarks</field>
+    </record>
+
+    <record id="political_issue_position_voting_carter" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_avery_carter"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Any election change should prioritize tighter verification standards first.</field>
+        <field name="x_quote_attribution">Press release</field>
+    </record>
+
+    <record id="political_issue_position_voting_brooks" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_taylor_brooks"/>
+        <field name="x_stance">unknown</field>
+        <field name="x_quote">No public position recorded yet.</field>
+        <field name="x_quote_attribution">Staff follow-up pending</field>
+    </record>
+
+    <record id="political_issue_position_privacy_lee" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_jordan_lee"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Consumers deserve clear choices about how companies collect and sell their data.</field>
+        <field name="x_quote_attribution">Committee hearing</field>
+    </record>
+
+    <record id="political_issue_position_privacy_carter" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_avery_carter"/>
+        <field name="x_stance">unknown</field>
+        <field name="x_quote">No public position recorded yet.</field>
+        <field name="x_quote_attribution">Research in progress</field>
+    </record>
+
+    <record id="political_issue_position_privacy_brooks" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_taylor_brooks"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">People should not have to trade away basic privacy to participate online.</field>
+        <field name="x_quote_attribution">Campaign forum</field>
+    </record>
+    <record id="political_issue_affordable_housing" model="x_political.issue">
+        <field name="x_name">Affordable Housing</field>
+        <field name="x_why_it_matters_video_url">https://www.youtube.com/watch?v=K4TOrB7at0Y</field>
+        <field name="x_why_it_matters_html"><![CDATA[
+<p>Housing costs affect whether families can stay near work, school, and support networks without being pushed out by rent or mortgage pressure.</p>
+        ]]></field>
+    </record>
+
+    <record id="political_issue_climate_resilience" model="x_political.issue">
+        <field name="x_name">Climate Resilience</field>
+        <field name="x_why_it_matters_video_url">https://www.youtube.com/watch?v=K4TOrB7at0Y</field>
+        <field name="x_why_it_matters_html"><![CDATA[
+<p>Climate resilience policy shapes how communities prepare for extreme heat, wildfire smoke, flooding, and grid disruptions.</p>
+        ]]></field>
+    </record>
+
+    <record id="political_issue_public_transit" model="x_political.issue">
+        <field name="x_name">Public Transit Funding</field>
+        <field name="x_why_it_matters_video_url">https://www.youtube.com/watch?v=K4TOrB7at0Y</field>
+        <field name="x_why_it_matters_html"><![CDATA[
+<p>Reliable transit expands access to jobs, schools, and services for people who cannot or do not drive.</p>
+        ]]></field>
+    </record>
+
+    <record id="political_issue_broadband_access" model="x_political.issue">
+        <field name="x_name">Broadband Access</field>
+        <field name="x_why_it_matters_video_url">https://www.youtube.com/watch?v=K4TOrB7at0Y</field>
+        <field name="x_why_it_matters_html"><![CDATA[
+<p>Affordable internet access is now basic infrastructure for school, work, telehealth, and civic participation.</p>
+        ]]></field>
+    </record>
+
+    <record id="political_issue_maternal_health" model="x_political.issue">
+        <field name="x_name">Maternal Health</field>
+        <field name="x_why_it_matters_video_url">https://www.youtube.com/watch?v=K4TOrB7at0Y</field>
+        <field name="x_why_it_matters_html"><![CDATA[
+<p>Maternal health policy influences prenatal care access, postpartum support, and outcomes for parents and infants.</p>
+        ]]></field>
+    </record>
+
+    <record id="political_issue_veterans_mental_health" model="x_political.issue">
+        <field name="x_name">Veterans Mental Health</field>
+        <field name="x_why_it_matters_video_url">https://www.youtube.com/watch?v=K4TOrB7at0Y</field>
+        <field name="x_why_it_matters_html"><![CDATA[
+<p>Veterans mental health services determine how quickly people can reach crisis care, counseling, and long-term support after service.</p>
+        ]]></field>
+    </record>
+
+    <record id="political_issue_action_housing_meeting" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_title">Ask about zoning reform</field>
+        <field name="x_body_html"><![CDATA[
+<p>Request a statement on allowing more homes near jobs, transit, and existing infrastructure.</p>
+        ]]></field>
+        <field name="x_link_title">HUD housing resources</field>
+        <field name="x_link_url">https://www.hud.gov/</field>
+    </record>
+
+    <record id="political_issue_action_housing_story" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_title">Share a local housing story</field>
+        <field name="x_body_html"><![CDATA[
+<p>Explain how rent increases, long commutes, or limited supply affect your neighborhood.</p>
+        ]]></field>
+        <field name="x_link_title">Find your representative</field>
+        <field name="x_link_url">https://www.house.gov/representatives/find-your-representative</field>
+    </record>
+
+    <record id="political_issue_action_housing_hearing" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_title">Attend a housing hearing</field>
+        <field name="x_body_html"><![CDATA[
+<p>Show up at a public meeting and ask for timelines, funding levels, and measurable housing targets.</p>
+        ]]></field>
+        <field name="x_link_title">Congress.gov housing results</field>
+        <field name="x_link_url">https://www.congress.gov/search?q=%7B%22source%22%3A%22legislation%22%2C%22search%22%3A%22housing%22%7D</field>
+    </record>
+
+    <record id="political_issue_action_climate_grid" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_title">Ask for grid hardening plans</field>
+        <field name="x_body_html"><![CDATA[
+<p>Request specifics on wildfire prevention, flood control, backup power, and cooling center funding.</p>
+        ]]></field>
+        <field name="x_link_title">EPA climate resources</field>
+        <field name="x_link_url">https://www.epa.gov/climate-change</field>
+    </record>
+
+    <record id="political_issue_action_climate_local" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_title">Document local climate impacts</field>
+        <field name="x_body_html"><![CDATA[
+<p>Collect examples of flood damage, smoke days, or heat risks that show why resilience funding matters locally.</p>
+        ]]></field>
+        <field name="x_link_title">NOAA climate portal</field>
+        <field name="x_link_url">https://www.climate.gov/</field>
+    </record>
+
+    <record id="political_issue_action_climate_budget" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_title">Track resilience budget votes</field>
+        <field name="x_body_html"><![CDATA[
+<p>Follow public votes on emergency preparedness, flood control, and infrastructure resilience spending.</p>
+        ]]></field>
+        <field name="x_link_title">Congress budget activity</field>
+        <field name="x_link_url">https://www.congress.gov/</field>
+    </record>
+
+    <record id="political_issue_action_transit_frequency" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_title">Ask for frequent service goals</field>
+        <field name="x_body_html"><![CDATA[
+<p>Request published targets for bus and rail frequency, weekend service, and station accessibility.</p>
+        ]]></field>
+        <field name="x_link_title">Federal Transit Administration</field>
+        <field name="x_link_url">https://www.transit.dot.gov/</field>
+    </record>
+
+    <record id="political_issue_action_transit_riders" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_title">Collect rider feedback</field>
+        <field name="x_body_html"><![CDATA[
+<p>Gather short rider comments on reliability, safety, and route coverage to use in meetings with elected officials.</p>
+        ]]></field>
+        <field name="x_link_title">Transit grant programs</field>
+        <field name="x_link_url">https://www.transit.dot.gov/grants</field>
+    </record>
+
+    <record id="political_issue_action_transit_station" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_title">Visit a station audit</field>
+        <field name="x_body_html"><![CDATA[
+<p>Take notes on elevator access, lighting, shelter, and real-time signage to ground advocacy in observed conditions.</p>
+        ]]></field>
+        <field name="x_link_title">Accessible transit guidance</field>
+        <field name="x_link_url">https://www.transit.dot.gov/regulations-and-guidance/civil-rights-ada/ada-guidance</field>
+    </record>
+
+    <record id="political_issue_action_broadband_map" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_title">Check broadband coverage maps</field>
+        <field name="x_body_html"><![CDATA[
+<p>Look up whether your area is marked as served and flag locations where actual service is slower or unavailable.</p>
+        ]]></field>
+        <field name="x_link_title">FCC broadband map</field>
+        <field name="x_link_url">https://www.fcc.gov/BroadbandData</field>
+    </record>
+
+    <record id="political_issue_action_broadband_comment" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_title">Submit an affordability comment</field>
+        <field name="x_body_html"><![CDATA[
+<p>Explain how monthly costs, installation fees, or poor competition affect home internet access in your area.</p>
+        ]]></field>
+        <field name="x_link_title">FCC consumer help</field>
+        <field name="x_link_url">https://consumercomplaints.fcc.gov/hc/en-us</field>
+    </record>
+
+    <record id="political_issue_action_broadband_school" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_title">Partner with schools and libraries</field>
+        <field name="x_body_html"><![CDATA[
+<p>Coordinate with trusted local institutions to identify service gaps affecting students and job seekers.</p>
+        ]]></field>
+        <field name="x_link_title">NTIA broadband programs</field>
+        <field name="x_link_url">https://www.internetforall.gov/</field>
+    </record>
+
+    <record id="political_issue_action_maternal_clinic" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_title">Ask about clinic access</field>
+        <field name="x_body_html"><![CDATA[
+<p>Request data on prenatal appointment wait times, postpartum follow-up, and rural care availability.</p>
+        ]]></field>
+        <field name="x_link_title">CDC maternal health</field>
+        <field name="x_link_url">https://www.cdc.gov/maternal-infant-health/</field>
+    </record>
+
+    <record id="political_issue_action_maternal_doula" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_title">Support community birth workers</field>
+        <field name="x_body_html"><![CDATA[
+<p>Ask whether public funding can support doulas, midwives, and culturally competent care programs.</p>
+        ]]></field>
+        <field name="x_link_title">HHS maternal health</field>
+        <field name="x_link_url">https://www.hhs.gov/maternal-health/index.html</field>
+    </record>
+
+    <record id="political_issue_action_maternal_postpartum" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_title">Ask for postpartum coverage</field>
+        <field name="x_body_html"><![CDATA[
+<p>Push for longer postpartum coverage windows and mental health support after delivery.</p>
+        ]]></field>
+        <field name="x_link_title">CMS maternal health resources</field>
+        <field name="x_link_url">https://www.medicaid.gov/medicaid/quality-of-care/improvement-initiatives/maternal-infant-health-care-quality/index.html</field>
+    </record>
+
+    <record id="political_issue_action_veterans_screening" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_title">Ask about wait times for care</field>
+        <field name="x_body_html"><![CDATA[
+<p>Request clear numbers on counseling access, crisis response, and referral timelines for veterans seeking support.</p>
+        ]]></field>
+        <field name="x_link_title">VA mental health</field>
+        <field name="x_link_url">https://www.mentalhealth.va.gov/</field>
+    </record>
+
+    <record id="political_issue_action_veterans_peer" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_title">Support peer outreach</field>
+        <field name="x_body_html"><![CDATA[
+<p>Ask for funding for peer networks and non-emergency check-in programs that reduce isolation.</p>
+        ]]></field>
+        <field name="x_link_title">Veterans Crisis Line</field>
+        <field name="x_link_url">https://www.veteranscrisisline.net/</field>
+    </record>
+
+    <record id="political_issue_action_veterans_oversight" model="x_political.issue.action">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_title">Track oversight hearings</field>
+        <field name="x_body_html"><![CDATA[
+<p>Follow committee hearings on staffing, burnout, and continuity of mental health services for veterans.</p>
+        ]]></field>
+        <field name="x_link_title">Senate Veterans Affairs Committee</field>
+        <field name="x_link_url">https://www.veterans.senate.gov/</field>
+    </record>
+
+    <record id="political_representative_casey_morgan" model="x_political.representative">
+        <field name="x_name">Casey Morgan</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">3</field>
+    </record>
+
+    <record id="political_representative_riley_bennett" model="x_political.representative">
+        <field name="x_name">Riley Bennett</field>
+        <field name="x_party">republican</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">22</field>
+    </record>
+
+    <record id="political_representative_morgan_patel" model="x_political.representative">
+        <field name="x_name">Morgan Patel</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">14</field>
+    </record>
+
+    <record id="political_representative_cameron_flores" model="x_political.representative">
+        <field name="x_name">Cameron Flores</field>
+        <field name="x_party">independent</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">2</field>
+    </record>
+
+    <record id="political_representative_samir_nguyen" model="x_political.representative">
+        <field name="x_name">Samir Nguyen</field>
+        <field name="x_party">other</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">4</field>
+    </record>
+
+    <record id="political_representative_quinn_ramirez" model="x_political.representative">
+        <field name="x_name">Quinn Ramirez</field>
+        <field name="x_party">republican</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">6</field>
+    </record>
+
+    <record id="political_representative_hayden_kim" model="x_political.representative">
+        <field name="x_name">Hayden Kim</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">41</field>
+    </record>
+
+    <record id="political_representative_alex_monroe" model="x_political.representative">
+        <field name="x_name">Alex Monroe</field>
+        <field name="x_party">independent</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">9</field>
+    </record>
+
+    <record id="political_representative_jamie_collins" model="x_political.representative">
+        <field name="x_name">Jamie Collins</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">8</field>
+    </record>
+
+    <record id="political_representative_dakota_rivera" model="x_political.representative">
+        <field name="x_name">Dakota Rivera</field>
+        <field name="x_party">republican</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">11</field>
+    </record>
+
+    <record id="political_representative_parker_evans" model="x_political.representative">
+        <field name="x_name">Parker Evans</field>
+        <field name="x_party">independent</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">2</field>
+    </record>
+
+    <record id="political_representative_emerson_price" model="x_political.representative">
+        <field name="x_name">Emerson Price</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">15</field>
+    </record>
+
+    <record id="political_representative_devon_hughes" model="x_political.representative">
+        <field name="x_name">Devon Hughes</field>
+        <field name="x_party">republican</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">5</field>
+    </record>
+
+    <record id="political_representative_rowan_cooper" model="x_political.representative">
+        <field name="x_name">Rowan Cooper</field>
+        <field name="x_party">other</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">8</field>
+    </record>
+
+    <record id="political_representative_skyler_turner" model="x_political.representative">
+        <field name="x_name">Skyler Turner</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">18</field>
+    </record>
+
+    <record id="political_representative_logan_ward" model="x_political.representative">
+        <field name="x_name">Logan Ward</field>
+        <field name="x_party">republican</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">20</field>
+    </record>
+
+    <record id="political_representative_reese_bailey" model="x_political.representative">
+        <field name="x_name">Reese Bailey</field>
+        <field name="x_party">independent</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">1</field>
+    </record>
+
+    <record id="political_representative_phoenix_howard" model="x_political.representative">
+        <field name="x_name">Phoenix Howard</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">24</field>
+    </record>
+
+    <record id="political_representative_drew_sanders" model="x_political.representative">
+        <field name="x_name">Drew Sanders</field>
+        <field name="x_party">republican</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">6</field>
+    </record>
+
+    <record id="political_representative_marley_bryant" model="x_political.representative">
+        <field name="x_name">Marley Bryant</field>
+        <field name="x_party">other</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">3</field>
+    </record>
+
+    <record id="political_representative_payton_foster" model="x_political.representative">
+        <field name="x_name">Payton Foster</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">27</field>
+    </record>
+
+    <record id="political_representative_jordan_reed" model="x_political.representative">
+        <field name="x_name">Jordan Reed</field>
+        <field name="x_party">republican</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">8</field>
+    </record>
+
+    <record id="political_representative_blake_mitchell" model="x_political.representative">
+        <field name="x_name">Blake Mitchell</field>
+        <field name="x_party">independent</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">5</field>
+    </record>
+
+    <record id="political_representative_sawyer_james" model="x_political.representative">
+        <field name="x_name">Sawyer James</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">30</field>
+    </record>
+
+    <record id="political_representative_kai_butler" model="x_political.representative">
+        <field name="x_name">Kai Butler</field>
+        <field name="x_party">republican</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">10</field>
+    </record>
+
+    <record id="political_representative_ellis_ross" model="x_political.representative">
+        <field name="x_name">Ellis Ross</field>
+        <field name="x_party">other</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">7</field>
+    </record>
+
+    <record id="political_representative_robin_cook" model="x_political.representative">
+        <field name="x_name">Robin Cook</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">33</field>
+    </record>
+
+    <record id="political_representative_taylor_morris" model="x_political.representative">
+        <field name="x_name">Taylor Morris</field>
+        <field name="x_party">independent</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">12</field>
+    </record>
+
+    <record id="political_representative_avery_stone" model="x_political.representative">
+        <field name="x_name">Avery Stone</field>
+        <field name="x_party">republican</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">9</field>
+    </record>
+
+    <record id="political_representative_charlie_bishop" model="x_political.representative">
+        <field name="x_name">Charlie Bishop</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">35</field>
+    </record>
+
+    <record id="political_representative_rory_henderson" model="x_political.representative">
+        <field name="x_name">Rory Henderson</field>
+        <field name="x_party">republican</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">13</field>
+    </record>
+
+    <record id="political_representative_shawn_pierce" model="x_political.representative">
+        <field name="x_name">Shawn Pierce</field>
+        <field name="x_party">independent</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">11</field>
+    </record>
+
+    <record id="political_representative_lane_peters" model="x_political.representative">
+        <field name="x_name">Lane Peters</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">37</field>
+    </record>
+
+    <record id="political_representative_kendall_fisher" model="x_political.representative">
+        <field name="x_name">Kendall Fisher</field>
+        <field name="x_party">other</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">15</field>
+    </record>
+
+    <record id="political_representative_adrian_kelly" model="x_political.representative">
+        <field name="x_name">Adrian Kelly</field>
+        <field name="x_party">republican</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">12</field>
+    </record>
+
+    <record id="political_representative_casey_warren" model="x_political.representative">
+        <field name="x_name">Casey Warren</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">39</field>
+    </record>
+
+    <record id="political_representative_finley_webb" model="x_political.representative">
+        <field name="x_name">Finley Webb</field>
+        <field name="x_party">independent</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">16</field>
+    </record>
+
+    <record id="political_representative_corey_myers" model="x_political.representative">
+        <field name="x_name">Corey Myers</field>
+        <field name="x_party">republican</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">13</field>
+    </record>
+
+    <record id="political_representative_micah_dixon" model="x_political.representative">
+        <field name="x_name">Micah Dixon</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">42</field>
+    </record>
+
+    <record id="political_representative_shiloh_hunter" model="x_political.representative">
+        <field name="x_name">Shiloh Hunter</field>
+        <field name="x_party">other</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">17</field>
+    </record>
+
+    <record id="political_representative_harper_woods" model="x_political.representative">
+        <field name="x_name">Harper Woods</field>
+        <field name="x_party">independent</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">14</field>
+    </record>
+
+    <record id="political_representative_noel_hayes" model="x_political.representative">
+        <field name="x_name">Noel Hayes</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">45</field>
+    </record>
+
+    <record id="political_representative_cameron_perry" model="x_political.representative">
+        <field name="x_name">Cameron Perry</field>
+        <field name="x_party">republican</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">18</field>
+    </record>
+
+    <record id="political_representative_jasper_powell" model="x_political.representative">
+        <field name="x_name">Jasper Powell</field>
+        <field name="x_party">other</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">15</field>
+    </record>
+
+    <record id="political_representative_remy_long" model="x_political.representative">
+        <field name="x_name">Remy Long</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">47</field>
+    </record>
+
+    <record id="political_representative_teagan_gray" model="x_political.representative">
+        <field name="x_name">Teagan Gray</field>
+        <field name="x_party">republican</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">19</field>
+    </record>
+
+    <record id="political_representative_frankie_barnes" model="x_political.representative">
+        <field name="x_name">Frankie Barnes</field>
+        <field name="x_party">independent</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">16</field>
+    </record>
+
+    <record id="political_representative_devin_cole" model="x_political.representative">
+        <field name="x_name">Devin Cole</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">49</field>
+    </record>
+
+    <record id="political_representative_ash_spencer" model="x_political.representative">
+        <field name="x_name">Ash Spencer</field>
+        <field name="x_party">other</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">21</field>
+    </record>
+
+    <record id="political_representative_ryan_cross" model="x_political.representative">
+        <field name="x_name">Ryan Cross</field>
+        <field name="x_party">republican</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">17</field>
+    </record>
+
+    <record id="political_representative_dakota_brooks" model="x_political.representative">
+        <field name="x_name">Dakota Brooks</field>
+        <field name="x_party">independent</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">50</field>
+    </record>
+
+    <record id="political_representative_lennon_ford" model="x_political.representative">
+        <field name="x_name">Lennon Ford</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">23</field>
+    </record>
+
+    <record id="political_representative_arden_sims" model="x_political.representative">
+        <field name="x_name">Arden Sims</field>
+        <field name="x_party">republican</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">18</field>
+    </record>
+
+    <record id="political_representative_drew_hart" model="x_political.representative">
+        <field name="x_name">Drew Hart</field>
+        <field name="x_party">other</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">7</field>
+    </record>
+
+    <record id="political_representative_quincy_russell" model="x_political.representative">
+        <field name="x_name">Quincy Russell</field>
+        <field name="x_party">independent</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">25</field>
+    </record>
+
+    <record id="political_representative_bailey_mccoy" model="x_political.representative">
+        <field name="x_name">Bailey McCoy</field>
+        <field name="x_party">democrat</field>
+        <field name="x_state_id" ref="base.state_us_27"/>
+        <field name="x_district">19</field>
+    </record>
+
+    <record id="political_representative_sasha_bennett" model="x_political.representative">
+        <field name="x_name">Sasha Bennett</field>
+        <field name="x_party">republican</field>
+        <field name="x_state_id" ref="base.state_us_5"/>
+        <field name="x_district">9</field>
+    </record>
+
+    <record id="political_representative_elliot_cruz" model="x_political.representative">
+        <field name="x_name">Elliot Cruz</field>
+        <field name="x_party">other</field>
+        <field name="x_state_id" ref="base.state_us_44"/>
+        <field name="x_district">26</field>
+    </record>
+
+    <record id="political_issue_position_voting_casey_morgan" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_casey_morgan"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Expanded voting options reduce barriers for people juggling work, caregiving, and transportation limits.</field>
+        <field name="x_quote_attribution">District newsletter</field>
+    </record>
+
+    <record id="political_issue_position_voting_riley_bennett" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_riley_bennett"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Election reforms should focus on chain-of-custody controls before expanding ballot methods.</field>
+        <field name="x_quote_attribution">Radio interview</field>
+    </record>
+
+    <record id="political_issue_position_voting_morgan_patel" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_morgan_patel"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Long lines and limited polling access should not decide who gets heard.</field>
+        <field name="x_quote_attribution">Committee remarks</field>
+    </record>
+
+    <record id="political_issue_position_voting_cameron_flores" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_cameron_flores"/>
+        <field name="x_stance">unknown</field>
+        <field name="x_quote">No public position recorded yet.</field>
+        <field name="x_quote_attribution">Research in progress</field>
+    </record>
+
+    <record id="political_issue_position_voting_samir_nguyen" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_samir_nguyen"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Civic participation improves when voting rules meet people where they actually live and work.</field>
+        <field name="x_quote_attribution">Community forum</field>
+    </record>
+
+    <record id="political_issue_position_voting_quinn_ramirez" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_quinn_ramirez"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Mail voting changes should move only alongside stricter voter verification measures.</field>
+        <field name="x_quote_attribution">Press availability</field>
+    </record>
+
+    <record id="political_issue_position_voting_hayden_kim" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_hayden_kim"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Early voting and language access are practical tools for a fairer election system.</field>
+        <field name="x_quote_attribution">Floor speech</field>
+    </record>
+
+    <record id="political_issue_position_voting_alex_monroe" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_alex_monroe"/>
+        <field name="x_stance">unknown</field>
+        <field name="x_quote">No public position recorded yet.</field>
+        <field name="x_quote_attribution">Staff follow-up pending</field>
+    </record>
+
+    <record id="political_issue_position_privacy_casey_morgan" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_casey_morgan"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">People deserve simple privacy rules that limit collection and make enforcement real.</field>
+        <field name="x_quote_attribution">Consumer roundtable</field>
+    </record>
+
+    <record id="political_issue_position_privacy_riley_bennett" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_riley_bennett"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Washington should be careful not to bury smaller businesses under complex compliance mandates.</field>
+        <field name="x_quote_attribution">Business council remarks</field>
+    </record>
+
+    <record id="political_issue_position_privacy_morgan_patel" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_morgan_patel"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">A digital economy should not require surrendering basic privacy by default.</field>
+        <field name="x_quote_attribution">Technology hearing</field>
+    </record>
+
+    <record id="political_issue_position_privacy_cameron_flores" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_cameron_flores"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Consumers need clearer consent rules and easier ways to delete collected data.</field>
+        <field name="x_quote_attribution">Town hall remarks</field>
+    </record>
+
+    <record id="political_issue_position_privacy_samir_nguyen" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_samir_nguyen"/>
+        <field name="x_stance">unknown</field>
+        <field name="x_quote">No public position recorded yet.</field>
+        <field name="x_quote_attribution">Research in progress</field>
+    </record>
+
+    <record id="political_issue_position_privacy_quinn_ramirez" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_quinn_ramirez"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Privacy protections should be targeted and workable rather than broad federal micromanagement.</field>
+        <field name="x_quote_attribution">Policy memo</field>
+    </record>
+
+    <record id="political_issue_position_privacy_hayden_kim" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_hayden_kim"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Data brokers should not operate in the dark while families shoulder the risk.</field>
+        <field name="x_quote_attribution">Press conference</field>
+    </record>
+
+    <record id="political_issue_position_privacy_alex_monroe" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_alex_monroe"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">A workable privacy baseline should be one of the easiest bipartisan wins available.</field>
+        <field name="x_quote_attribution">Joint statement</field>
+    </record>
+
+    <record id="political_issue_position_housing_lee" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_jordan_lee"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Housing supply and renter stability should both be part of the same policy agenda.</field>
+        <field name="x_quote_attribution">Housing coalition event</field>
+    </record>
+
+    <record id="political_issue_position_housing_carter" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_avery_carter"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Federal housing policy should avoid one-size-fits-all mandates on local land use.</field>
+        <field name="x_quote_attribution">Local paper interview</field>
+    </record>
+
+    <record id="political_issue_position_housing_brooks" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_taylor_brooks"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Housing policy should reward cities that build more homes near transit and jobs.</field>
+        <field name="x_quote_attribution">Regional summit</field>
+    </record>
+
+    <record id="political_issue_position_housing_casey_morgan" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_casey_morgan"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Families should not have to choose between stable housing and staying close to work.</field>
+        <field name="x_quote_attribution">District town hall</field>
+    </record>
+
+    <record id="political_issue_position_housing_riley_bennett" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_riley_bennett"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Housing affordability improves when local builders face fewer federal conditions and delays.</field>
+        <field name="x_quote_attribution">Builder association forum</field>
+    </record>
+
+    <record id="political_issue_position_housing_morgan_patel" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_morgan_patel"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">The shortage is real, and policy has to move faster than displacement pressures.</field>
+        <field name="x_quote_attribution">Housing committee</field>
+    </record>
+
+    <record id="political_issue_position_housing_cameron_flores" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_cameron_flores"/>
+        <field name="x_stance">unknown</field>
+        <field name="x_quote">No public position recorded yet.</field>
+        <field name="x_quote_attribution">Staff follow-up pending</field>
+    </record>
+
+    <record id="political_issue_position_housing_samir_nguyen" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_samir_nguyen"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Affordable housing is basic economic infrastructure for workers, students, and seniors.</field>
+        <field name="x_quote_attribution">Community board remarks</field>
+    </record>
+
+    <record id="political_issue_position_housing_quinn_ramirez" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_quinn_ramirez"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">More housing supply matters, but Washington should not dictate local zoning outcomes.</field>
+        <field name="x_quote_attribution">Press release</field>
+    </record>
+
+    <record id="political_issue_position_housing_hayden_kim" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_hayden_kim"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Housing scarcity reaches into transportation, schooling, and family stability.</field>
+        <field name="x_quote_attribution">Floor remarks</field>
+    </record>
+
+    <record id="political_issue_position_housing_alex_monroe" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_alex_monroe"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">A credible housing agenda needs new units, renter protections, and clearer local timelines.</field>
+        <field name="x_quote_attribution">Civic panel</field>
+    </record>
+
+    <record id="political_issue_position_climate_lee" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_jordan_lee"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Resilience spending is cheaper than rebuilding after each preventable disaster.</field>
+        <field name="x_quote_attribution">Emergency management hearing</field>
+    </record>
+
+    <record id="political_issue_position_climate_carter" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_avery_carter"/>
+        <field name="x_stance">unknown</field>
+        <field name="x_quote">No public position recorded yet.</field>
+        <field name="x_quote_attribution">Research in progress</field>
+    </record>
+
+    <record id="political_issue_position_climate_brooks" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_taylor_brooks"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Preparedness is not ideological when smoke, storms, and outages are already here.</field>
+        <field name="x_quote_attribution">Regional op-ed</field>
+    </record>
+
+    <record id="political_issue_position_climate_casey_morgan" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_casey_morgan"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Communities need cooling centers, backup power, and flood projects before the next emergency.</field>
+        <field name="x_quote_attribution">County briefing</field>
+    </record>
+
+    <record id="political_issue_position_climate_riley_bennett" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_riley_bennett"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Resilience projects should stay narrow and practical rather than become a catch-all spending category.</field>
+        <field name="x_quote_attribution">Budget hearing</field>
+    </record>
+
+    <record id="political_issue_position_climate_morgan_patel" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_morgan_patel"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Flood control and heat mitigation are now core public safety responsibilities.</field>
+        <field name="x_quote_attribution">Infrastructure roundtable</field>
+    </record>
+
+    <record id="political_issue_position_climate_cameron_flores" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_cameron_flores"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Preparedness funding should focus on measurable local risk reduction, not slogans.</field>
+        <field name="x_quote_attribution">Emergency response panel</field>
+    </record>
+
+    <record id="political_issue_position_climate_samir_nguyen" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_samir_nguyen"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Lower-income neighborhoods are too often last in line for resilience upgrades.</field>
+        <field name="x_quote_attribution">Neighborhood listening session</field>
+    </record>
+
+    <record id="political_issue_position_climate_quinn_ramirez" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_quinn_ramirez"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Federal resilience grants need clearer guardrails before Congress scales them up further.</field>
+        <field name="x_quote_attribution">Appropriations remarks</field>
+    </record>
+
+    <record id="political_issue_position_climate_hayden_kim" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_hayden_kim"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Planning for heat, wildfire smoke, and power disruptions is basic governing competence.</field>
+        <field name="x_quote_attribution">Town hall</field>
+    </record>
+
+    <record id="political_issue_position_climate_alex_monroe" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_alex_monroe"/>
+        <field name="x_stance">unknown</field>
+        <field name="x_quote">No public position recorded yet.</field>
+        <field name="x_quote_attribution">Staff follow-up pending</field>
+    </record>
+
+    <record id="political_issue_position_transit_lee" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_jordan_lee"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Frequent transit is labor policy, climate policy, and access policy at the same time.</field>
+        <field name="x_quote_attribution">Transit caucus event</field>
+    </record>
+
+    <record id="political_issue_position_transit_carter" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_avery_carter"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Transit agencies should fix reliability problems before asking taxpayers for large new commitments.</field>
+        <field name="x_quote_attribution">Budget committee</field>
+    </record>
+
+    <record id="political_issue_position_transit_brooks" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_taylor_brooks"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">When service is reliable, transit becomes a practical option instead of a last resort.</field>
+        <field name="x_quote_attribution">Regional mobility panel</field>
+    </record>
+
+    <record id="political_issue_position_transit_casey_morgan" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_casey_morgan"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Working people need buses and trains that run often enough to structure a day around.</field>
+        <field name="x_quote_attribution">Transit rider roundtable</field>
+    </record>
+
+    <record id="political_issue_position_transit_riley_bennett" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_riley_bennett"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Washington should not write blank checks for local transit systems with weak oversight.</field>
+        <field name="x_quote_attribution">Constituent letter</field>
+    </record>
+
+    <record id="political_issue_position_transit_morgan_patel" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_morgan_patel"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Transit funding should be judged by access, reliability, and whether riders can depend on it.</field>
+        <field name="x_quote_attribution">Mobility report launch</field>
+    </record>
+
+    <record id="political_issue_position_transit_cameron_flores" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_cameron_flores"/>
+        <field name="x_stance">unknown</field>
+        <field name="x_quote">No public position recorded yet.</field>
+        <field name="x_quote_attribution">Research in progress</field>
+    </record>
+
+    <record id="political_issue_position_transit_samir_nguyen" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_samir_nguyen"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Transit cuts hit low-income workers first and hardest, which makes stable funding essential.</field>
+        <field name="x_quote_attribution">Neighborhood forum</field>
+    </record>
+
+    <record id="political_issue_position_transit_quinn_ramirez" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_quinn_ramirez"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Capital investments need stronger cost controls and clearer ridership benchmarks.</field>
+        <field name="x_quote_attribution">Oversight hearing</field>
+    </record>
+
+    <record id="political_issue_position_transit_hayden_kim" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_hayden_kim"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Transit that is clean, safe, and frequent expands who can participate in a city.</field>
+        <field name="x_quote_attribution">Urban policy speech</field>
+    </record>
+
+    <record id="political_issue_position_transit_alex_monroe" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_alex_monroe"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Transit is one of the few investments that improves mobility and land use together.</field>
+        <field name="x_quote_attribution">Joint infrastructure forum</field>
+    </record>
+
+    <record id="political_issue_position_broadband_lee" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_jordan_lee"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">If school and work happen online, broadband access is no longer optional infrastructure.</field>
+        <field name="x_quote_attribution">Education roundtable</field>
+    </record>
+
+    <record id="political_issue_position_broadband_carter" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_avery_carter"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Unserved communities need faster buildout, though subsidies should remain tightly targeted.</field>
+        <field name="x_quote_attribution">Rural broadband summit</field>
+    </record>
+
+    <record id="political_issue_position_broadband_brooks" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_taylor_brooks"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Coverage maps and real-world speeds both matter when funding decisions are made.</field>
+        <field name="x_quote_attribution">State broadband hearing</field>
+    </record>
+
+    <record id="political_issue_position_broadband_casey_morgan" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_casey_morgan"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Students and remote workers should not be priced out of a working internet connection.</field>
+        <field name="x_quote_attribution">Constituent services event</field>
+    </record>
+
+    <record id="political_issue_position_broadband_riley_bennett" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_riley_bennett"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Rural broadband expansion is a legitimate infrastructure role when competition does not materialize on its own.</field>
+        <field name="x_quote_attribution">Agriculture and telecom forum</field>
+    </record>
+
+    <record id="political_issue_position_broadband_morgan_patel" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_morgan_patel"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Affordability and competition belong in the same broadband conversation as coverage.</field>
+        <field name="x_quote_attribution">Technology subcommittee</field>
+    </record>
+
+    <record id="political_issue_position_broadband_cameron_flores" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_cameron_flores"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Mapping errors and high monthly bills both distort whether service is truly available.</field>
+        <field name="x_quote_attribution">Digital equity forum</field>
+    </record>
+
+    <record id="political_issue_position_broadband_samir_nguyen" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_samir_nguyen"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Libraries and schools see the broadband gap every day, which should guide policy choices.</field>
+        <field name="x_quote_attribution">Library partnership meeting</field>
+    </record>
+
+    <record id="political_issue_position_broadband_quinn_ramirez" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_quinn_ramirez"/>
+        <field name="x_stance">unknown</field>
+        <field name="x_quote">No public position recorded yet.</field>
+        <field name="x_quote_attribution">Staff outreach pending</field>
+    </record>
+
+    <record id="political_issue_position_broadband_hayden_kim" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_hayden_kim"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Broadband affordability is part of whether families can participate in modern life.</field>
+        <field name="x_quote_attribution">Community technology event</field>
+    </record>
+
+    <record id="political_issue_position_broadband_alex_monroe" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_alex_monroe"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">This is an area where practical, measurable policy should be easier than partisan theater.</field>
+        <field name="x_quote_attribution">Editorial board meeting</field>
+    </record>
+
+    <record id="political_issue_position_maternal_lee" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_jordan_lee"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Maternal care should not depend on zip code, insurance churn, or provider shortages.</field>
+        <field name="x_quote_attribution">Health equity briefing</field>
+    </record>
+
+    <record id="political_issue_position_maternal_carter" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_avery_carter"/>
+        <field name="x_stance">unknown</field>
+        <field name="x_quote">No public position recorded yet.</field>
+        <field name="x_quote_attribution">Research in progress</field>
+    </record>
+
+    <record id="political_issue_position_maternal_brooks" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_taylor_brooks"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Postpartum care should be treated as core care, not an afterthought once delivery is over.</field>
+        <field name="x_quote_attribution">Health policy forum</field>
+    </record>
+
+    <record id="political_issue_position_maternal_casey_morgan" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_casey_morgan"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Patients need earlier prenatal access and longer postpartum support windows.</field>
+        <field name="x_quote_attribution">Clinic visit remarks</field>
+    </record>
+
+    <record id="political_issue_position_maternal_riley_bennett" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_riley_bennett"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Maternal health programs need accountability metrics before Congress expands them further.</field>
+        <field name="x_quote_attribution">Health budget hearing</field>
+    </record>
+
+    <record id="political_issue_position_maternal_morgan_patel" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_morgan_patel"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Too many preventable complications point to system gaps we already know how to address.</field>
+        <field name="x_quote_attribution">Public health committee</field>
+    </record>
+
+    <record id="political_issue_position_maternal_cameron_flores" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_cameron_flores"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Support should follow families through pregnancy, birth, and recovery rather than stop at delivery.</field>
+        <field name="x_quote_attribution">Parent listening session</field>
+    </record>
+
+    <record id="political_issue_position_maternal_samir_nguyen" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_samir_nguyen"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Community-based care can close gaps that large systems routinely miss.</field>
+        <field name="x_quote_attribution">Community health roundtable</field>
+    </record>
+
+    <record id="political_issue_position_maternal_quinn_ramirez" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_quinn_ramirez"/>
+        <field name="x_stance">unknown</field>
+        <field name="x_quote">No public position recorded yet.</field>
+        <field name="x_quote_attribution">Staff follow-up pending</field>
+    </record>
+
+    <record id="political_issue_position_maternal_hayden_kim" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_hayden_kim"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Maternal outcomes improve when people can access continuous care close to home.</field>
+        <field name="x_quote_attribution">Health access forum</field>
+    </record>
+
+    <record id="political_issue_position_maternal_alex_monroe" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_alex_monroe"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">This is one of the clearest cases for judging policy by outcomes rather than rhetoric.</field>
+        <field name="x_quote_attribution">Health editorial interview</field>
+    </record>
+
+    <record id="political_issue_position_veterans_lee" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_jordan_lee"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Veterans should be able to move from crisis to continuing care without falling into administrative gaps.</field>
+        <field name="x_quote_attribution">Veterans services roundtable</field>
+    </record>
+
+    <record id="political_issue_position_veterans_carter" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_avery_carter"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">The federal government has a direct obligation to provide timely mental health support for veterans.</field>
+        <field name="x_quote_attribution">Committee testimony</field>
+    </record>
+
+    <record id="political_issue_position_veterans_brooks" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_taylor_brooks"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Peer support and counseling access both matter when people are trying to reconnect after service.</field>
+        <field name="x_quote_attribution">Veterans town hall</field>
+    </record>
+
+    <record id="political_issue_position_veterans_casey_morgan" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_casey_morgan"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Wait times for counseling and crisis follow-up should be published and reduced.</field>
+        <field name="x_quote_attribution">Veterans clinic visit</field>
+    </record>
+
+    <record id="political_issue_position_veterans_riley_bennett" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_riley_bennett"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Veterans earned better access to care than long waits and confusing referrals.</field>
+        <field name="x_quote_attribution">Veterans coalition meeting</field>
+    </record>
+
+    <record id="political_issue_position_veterans_morgan_patel" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_morgan_patel"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Mental health care should remain available after the first appointment, not just at the point of crisis.</field>
+        <field name="x_quote_attribution">Oversight subcommittee</field>
+    </record>
+
+    <record id="political_issue_position_veterans_cameron_flores" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_cameron_flores"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Peer outreach can catch people who never make it through the front door of the formal system.</field>
+        <field name="x_quote_attribution">Veterans service workshop</field>
+    </record>
+
+    <record id="political_issue_position_veterans_samir_nguyen" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_samir_nguyen"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Veterans support should include local partnerships instead of assuming every need is met by one system alone.</field>
+        <field name="x_quote_attribution">Community partnership event</field>
+    </record>
+
+    <record id="political_issue_position_veterans_quinn_ramirez" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_quinn_ramirez"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Congress should be relentless about whether veterans can get counseling when they ask for it.</field>
+        <field name="x_quote_attribution">Veterans committee remarks</field>
+    </record>
+
+    <record id="political_issue_position_veterans_hayden_kim" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_hayden_kim"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">The measure of the system is whether veterans can stay connected to care long enough for it to work.</field>
+        <field name="x_quote_attribution">Mental health panel</field>
+    </record>
+
+    <record id="political_issue_position_veterans_alex_monroe" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_alex_monroe"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">This should be one of the least controversial commitments government makes and measures closely.</field>
+        <field name="x_quote_attribution">Veterans policy interview</field>
+    </record>
+
+    <record id="political_issue_position_voting_jamie_collins" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_jamie_collins"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Making voting easier for working families strengthens trust in the democratic process.</field>
+        <field name="x_quote_attribution">District town hall</field>
+    </record>
+
+    <record id="political_issue_position_privacy_dakota_rivera" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_dakota_rivera"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">People should have stronger protections against companies collecting more data than they need.</field>
+        <field name="x_quote_attribution">Business and technology panel</field>
+    </record>
+
+    <record id="political_issue_position_housing_parker_evans" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_parker_evans"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Housing supply and neighborhood stability both improve when growth is planned instead of postponed.</field>
+        <field name="x_quote_attribution">Planning commission workshop</field>
+    </record>
+
+    <record id="political_issue_position_climate_emerson_price" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_emerson_price"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Climate resilience spending is basic infrastructure planning, not an optional extra.</field>
+        <field name="x_quote_attribution">Resilience briefing</field>
+    </record>
+
+    <record id="political_issue_position_transit_devon_hughes" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_devon_hughes"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Transit investments should prove they can sustain ridership before expanding service footprints.</field>
+        <field name="x_quote_attribution">Regional transportation hearing</field>
+    </record>
+
+    <record id="political_issue_position_broadband_rowan_cooper" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_rowan_cooper"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Closing broadband gaps is one of the fastest ways to improve service access statewide.</field>
+        <field name="x_quote_attribution">Education access forum</field>
+    </record>
+
+    <record id="political_issue_position_maternal_skyler_turner" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_skyler_turner"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Maternal health outcomes improve when prenatal, postpartum, and emergency care are all within reach.</field>
+        <field name="x_quote_attribution">Hospital visit</field>
+    </record>
+
+    <record id="political_issue_position_veterans_logan_ward" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_logan_ward"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Veterans earned timely counseling and follow-up care through their service to the country.</field>
+        <field name="x_quote_attribution">Veterans post meeting</field>
+    </record>
+
+    <record id="political_issue_position_voting_reese_bailey" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_reese_bailey"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Voters are more likely to trust the system when access and accountability improve together.</field>
+        <field name="x_quote_attribution">Civic engagement forum</field>
+    </record>
+
+    <record id="political_issue_position_privacy_phoenix_howard" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_phoenix_howard"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Families should know how their personal data is used and have a real ability to say no.</field>
+        <field name="x_quote_attribution">Consumer protection forum</field>
+    </record>
+
+    <record id="political_issue_position_housing_drew_sanders" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_drew_sanders"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Housing policy should not override local zoning decisions with one-size-fits-all mandates.</field>
+        <field name="x_quote_attribution">County leadership forum</field>
+    </record>
+
+    <record id="political_issue_position_climate_marley_bryant" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_marley_bryant"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Preparedness projects help neighborhoods recover faster and lower long-term public costs.</field>
+        <field name="x_quote_attribution">Flood response briefing</field>
+    </record>
+
+    <record id="political_issue_position_transit_payton_foster" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_payton_foster"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Reliable public transit expands access to jobs, schools, and medical care.</field>
+        <field name="x_quote_attribution">Transit rider meeting</field>
+    </record>
+
+    <record id="political_issue_position_broadband_jordan_reed" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_jordan_reed"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Rural communities need dependable broadband to compete, learn, and reach modern markets.</field>
+        <field name="x_quote_attribution">Small business breakfast</field>
+    </record>
+
+    <record id="political_issue_position_maternal_blake_mitchell" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_blake_mitchell"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Maternal care should be coordinated across clinics, hospitals, and community support programs.</field>
+        <field name="x_quote_attribution">Community health coalition</field>
+    </record>
+
+    <record id="political_issue_position_veterans_sawyer_james" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_sawyer_james"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Veterans deserve consistent mental health support long after the headline fades.</field>
+        <field name="x_quote_attribution">Veterans services hearing</field>
+    </record>
+
+    <record id="political_issue_position_voting_kai_butler" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_kai_butler"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Election changes should prioritize ballot security and consistent verification standards first.</field>
+        <field name="x_quote_attribution">Local radio interview</field>
+    </record>
+
+    <record id="political_issue_position_privacy_ellis_ross" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_ellis_ross"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">People should not have to trade away their privacy just to use ordinary digital services.</field>
+        <field name="x_quote_attribution">Community technology fair</field>
+    </record>
+
+    <record id="political_issue_position_housing_robin_cook" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_robin_cook"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Communities need more homes near jobs and transit if we want costs to come down.</field>
+        <field name="x_quote_attribution">Housing roundtable</field>
+    </record>
+
+    <record id="political_issue_position_climate_taylor_morris" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_taylor_morris"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Communities pay more later when resilience upgrades are delayed after repeated disasters.</field>
+        <field name="x_quote_attribution">Emergency preparedness panel</field>
+    </record>
+
+    <record id="political_issue_position_transit_avery_stone" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_avery_stone"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Transit investments should prove they can sustain ridership before expanding service footprints.</field>
+        <field name="x_quote_attribution">Regional transportation hearing</field>
+    </record>
+
+    <record id="political_issue_position_broadband_charlie_bishop" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_charlie_bishop"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Internet access should be treated like essential infrastructure in every district.</field>
+        <field name="x_quote_attribution">Broadband summit</field>
+    </record>
+
+    <record id="political_issue_position_maternal_rory_henderson" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_rory_henderson"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Mothers and infants should be able to access care close to home without navigating long delays.</field>
+        <field name="x_quote_attribution">Health care listening session</field>
+    </record>
+
+    <record id="political_issue_position_veterans_shawn_pierce" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_shawn_pierce"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Veterans services work best when federal resources connect cleanly with local providers.</field>
+        <field name="x_quote_attribution">Cross-sector veterans workshop</field>
+    </record>
+
+    <record id="political_issue_position_voting_lane_peters" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_lane_peters"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Making voting easier for working families strengthens trust in the democratic process.</field>
+        <field name="x_quote_attribution">District town hall</field>
+    </record>
+
+    <record id="political_issue_position_privacy_kendall_fisher" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_kendall_fisher"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">People should not have to trade away their privacy just to use ordinary digital services.</field>
+        <field name="x_quote_attribution">Community technology fair</field>
+    </record>
+
+    <record id="political_issue_position_housing_adrian_kelly" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_adrian_kelly"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Housing policy should not override local zoning decisions with one-size-fits-all mandates.</field>
+        <field name="x_quote_attribution">County leadership forum</field>
+    </record>
+
+    <record id="political_issue_position_climate_casey_warren" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_casey_warren"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Climate resilience spending is basic infrastructure planning, not an optional extra.</field>
+        <field name="x_quote_attribution">Resilience briefing</field>
+    </record>
+
+    <record id="political_issue_position_transit_finley_webb" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_finley_webb"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">A useful transit network gives people more than one expensive way to get where they need to go.</field>
+        <field name="x_quote_attribution">Transit corridor walk</field>
+    </record>
+
+    <record id="political_issue_position_broadband_corey_myers" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_corey_myers"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Rural communities need dependable broadband to compete, learn, and reach modern markets.</field>
+        <field name="x_quote_attribution">Small business breakfast</field>
+    </record>
+
+    <record id="political_issue_position_maternal_micah_dixon" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_micah_dixon"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Maternal health outcomes improve when prenatal, postpartum, and emergency care are all within reach.</field>
+        <field name="x_quote_attribution">Hospital visit</field>
+    </record>
+
+    <record id="political_issue_position_veterans_shiloh_hunter" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_shiloh_hunter"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Mental health support for veterans should be easy to find before a crisis point arrives.</field>
+        <field name="x_quote_attribution">Veterans resource fair</field>
+    </record>
+
+    <record id="political_issue_position_voting_harper_woods" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_harper_woods"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Voters are more likely to trust the system when access and accountability improve together.</field>
+        <field name="x_quote_attribution">Civic engagement forum</field>
+    </record>
+
+    <record id="political_issue_position_privacy_noel_hayes" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_noel_hayes"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Families should know how their personal data is used and have a real ability to say no.</field>
+        <field name="x_quote_attribution">Consumer protection forum</field>
+    </record>
+
+    <record id="political_issue_position_housing_cameron_perry" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_cameron_perry"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Housing policy should not override local zoning decisions with one-size-fits-all mandates.</field>
+        <field name="x_quote_attribution">County leadership forum</field>
+    </record>
+
+    <record id="political_issue_position_climate_jasper_powell" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_jasper_powell"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Preparedness projects help neighborhoods recover faster and lower long-term public costs.</field>
+        <field name="x_quote_attribution">Flood response briefing</field>
+    </record>
+
+    <record id="political_issue_position_transit_remy_long" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_remy_long"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Reliable public transit expands access to jobs, schools, and medical care.</field>
+        <field name="x_quote_attribution">Transit rider meeting</field>
+    </record>
+
+    <record id="political_issue_position_broadband_teagan_gray" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_teagan_gray"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Rural communities need dependable broadband to compete, learn, and reach modern markets.</field>
+        <field name="x_quote_attribution">Small business breakfast</field>
+    </record>
+
+    <record id="political_issue_position_maternal_frankie_barnes" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_frankie_barnes"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Maternal care should be coordinated across clinics, hospitals, and community support programs.</field>
+        <field name="x_quote_attribution">Community health coalition</field>
+    </record>
+
+    <record id="political_issue_position_veterans_devin_cole" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_devin_cole"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Veterans deserve consistent mental health support long after the headline fades.</field>
+        <field name="x_quote_attribution">Veterans services hearing</field>
+    </record>
+
+    <record id="political_issue_position_voting_ash_spencer" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_ash_spencer"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Participation rises when election rules are clear, accessible, and built around real life.</field>
+        <field name="x_quote_attribution">Neighborhood association meeting</field>
+    </record>
+
+    <record id="political_issue_position_privacy_ryan_cross" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_ryan_cross"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">People should have stronger protections against companies collecting more data than they need.</field>
+        <field name="x_quote_attribution">Business and technology panel</field>
+    </record>
+
+    <record id="political_issue_position_housing_dakota_brooks" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_affordable_housing"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_dakota_brooks"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Housing supply and neighborhood stability both improve when growth is planned instead of postponed.</field>
+        <field name="x_quote_attribution">Planning commission workshop</field>
+    </record>
+
+    <record id="political_issue_position_climate_lennon_ford" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_climate_resilience"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_lennon_ford"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Climate resilience spending is basic infrastructure planning, not an optional extra.</field>
+        <field name="x_quote_attribution">Resilience briefing</field>
+    </record>
+
+    <record id="political_issue_position_transit_arden_sims" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_public_transit"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_arden_sims"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Transit investments should prove they can sustain ridership before expanding service footprints.</field>
+        <field name="x_quote_attribution">Regional transportation hearing</field>
+    </record>
+
+    <record id="political_issue_position_broadband_drew_hart" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_broadband_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_drew_hart"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Closing broadband gaps is one of the fastest ways to improve service access statewide.</field>
+        <field name="x_quote_attribution">Education access forum</field>
+    </record>
+
+    <record id="political_issue_position_maternal_quincy_russell" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_maternal_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_quincy_russell"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Maternal care should be coordinated across clinics, hospitals, and community support programs.</field>
+        <field name="x_quote_attribution">Community health coalition</field>
+    </record>
+
+    <record id="political_issue_position_veterans_bailey_mccoy" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_veterans_mental_health"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_bailey_mccoy"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">Veterans deserve consistent mental health support long after the headline fades.</field>
+        <field name="x_quote_attribution">Veterans services hearing</field>
+    </record>
+
+    <record id="political_issue_position_voting_sasha_bennett" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_voting_access"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_sasha_bennett"/>
+        <field name="x_stance">oppose</field>
+        <field name="x_quote">Election changes should prioritize ballot security and consistent verification standards first.</field>
+        <field name="x_quote_attribution">Local radio interview</field>
+    </record>
+
+    <record id="political_issue_position_privacy_elliot_cruz" model="x_political.issue.position">
+        <field name="x_issue_id" ref="political_issue_tracker.political_issue_data_privacy"/>
+        <field name="x_representative_id" ref="political_issue_tracker.political_representative_elliot_cruz"/>
+        <field name="x_stance">support</field>
+        <field name="x_quote">People should not have to trade away their privacy just to use ordinary digital services.</field>
+        <field name="x_quote_attribution">Community technology fair</field>
+    </record>
+</odoo>

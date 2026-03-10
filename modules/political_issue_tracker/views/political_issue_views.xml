@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_political_issue_list" model="ir.ui.view">
+        <field name="name">x_political.issue.list</field>
+        <field name="model">x_political.issue</field>
+        <field name="arch" type="xml">
+            <list string="Political Issues">
+                <field name="x_name"/>
+                <field name="x_support_count"/>
+                <field name="x_oppose_count"/>
+                <field name="x_unknown_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_political_issue_form" model="ir.ui.view">
+        <field name="name">x_political.issue.form</field>
+        <field name="model">x_political.issue</field>
+        <field name="arch" type="xml">
+            <form string="Political Issue">
+                <sheet>
+                    <group>
+                        <field name="x_name"/>
+                    </group>
+                    <group string="Representative Counts" col="3">
+                        <field name="x_support_count" readonly="1"/>
+                        <field name="x_oppose_count" readonly="1"/>
+                        <field name="x_unknown_count" readonly="1"/>
+                    </group>
+                    <group string="Why It Matters">
+                        <field name="x_why_it_matters_video_url" widget="url"/>
+                    </group>
+                    <group string="Why It Matters Content">
+                        <field name="x_why_it_matters_html" widget="html" nolabel="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Action Steps">
+                            <field name="x_action_step_ids" mode="list,form">
+                                <list>
+                                    <field name="x_title"/>
+                                    <field name="x_link_title"/>
+                                    <field name="x_link_url" widget="url"/>
+                                </list>
+                                <form string="Action Step">
+                                    <sheet>
+                                        <group>
+                                            <field name="x_title"/>
+                                            <field name="x_link_title"/>
+                                            <field name="x_link_url" widget="url"/>
+                                        </group>
+                                        <group>
+                                            <field name="x_body_html" widget="html"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Representative Positions">
+                            <field name="x_position_ids" mode="list,form">
+                                <list>
+                                    <field name="x_representative_id"/>
+                                    <field name="x_stance"/>
+                                    <field name="x_quote"/>
+                                    <field name="x_quote_attribution"/>
+                                </list>
+                                <form string="Representative Position">
+                                    <sheet>
+                                        <group>
+                                            <field name="x_representative_id"/>
+                                            <field name="x_stance"/>
+                                            <field name="x_quote_attribution"/>
+                                        </group>
+                                        <group>
+                                            <field name="x_quote"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_political_issue_with_views" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="political_issue_tracker.view_political_issue_list"/>
+        <field name="act_window_id" ref="political_issue_tracker.action_political_issue"/>
+    </record>
+
+    <record id="action_political_issue_form_view" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="political_issue_tracker.view_political_issue_form"/>
+        <field name="act_window_id" ref="political_issue_tracker.action_political_issue"/>
+    </record>
+</odoo>

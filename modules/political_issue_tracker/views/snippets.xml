@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="s_political_issue_tracker_dashboard" name="Political Issue Dashboard">
+        <section class="s_political_issue_tracker_dashboard o_cc o_cc1"
+                 data-name="Political Issue Dashboard"
+                 data-snippet="s_political_issue_tracker_dashboard"
+                 data-issues-endpoint="/political-issue-tracker/issues">
+            <div class="container">
+                <div class="s_political_issue_tracker_dashboard__hero">
+                    <div class="s_political_issue_tracker_dashboard__hero_copy">
+                        <h2 class="display-5 mb-3">Track issue alignment across your representatives</h2>
+                        <p class="lead mb-0">
+                            Compare issue positions, understand why each issue matters, and explore support by state.
+                        </p>
+                    </div>
+                    <div class="s_political_issue_tracker_dashboard__hero_meta">
+                        <div>
+                            <span class="s_political_issue_tracker_dashboard__summary_label">Issues tracked</span>
+                            <strong class="s_political_issue_tracker_dashboard__summary_value"
+                                    data-role="issue-count">0</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="s_political_issue_tracker_dashboard__status" data-role="status">
+                    Loading issue tracker data...
+                </div>
+                <div class="s_political_issue_tracker_dashboard__app" data-role="app" hidden="hidden">
+                    <div class="s_political_issue_tracker_dashboard__card s_political_issue_tracker_dashboard__issue_header">
+                        <div class="s_political_issue_tracker_dashboard__select_wrap">
+                            <select class="form-select s_political_issue_tracker_dashboard__select" data-role="issue-select"></select>
+                        </div>
+                        <div class="s_political_issue_tracker_dashboard__issue_intro">
+                            <p class="mb-0 s_political_issue_tracker_dashboard__summary_text" data-role="issue-summary"></p>
+                        </div>
+                        <div class="s_political_issue_tracker_dashboard__stats" data-role="issue-stats"></div>
+                        <div class="s_political_issue_tracker_dashboard__bar" data-role="issue-bar"></div>
+                        <div class="s_political_issue_tracker_dashboard__legend">
+                            <span class="s_political_issue_tracker_dashboard__legend_item is-support" data-role="legend-support">Support</span>
+                            <span class="s_political_issue_tracker_dashboard__legend_item is-unknown" data-role="legend-unknown">Unknown</span>
+                            <span class="s_political_issue_tracker_dashboard__legend_item is-oppose" data-role="legend-oppose">Oppose</span>
+                        </div>
+                        <div class="s_political_issue_tracker_dashboard__party_list" data-role="issue-coverage"></div>
+                    </div>
+                    <div class="s_political_issue_tracker_dashboard__tabs_wrap">
+                        <div class="s_political_issue_tracker_dashboard__tabs" role="tablist">
+                            <button type="button" class="s_political_issue_tracker_dashboard__tab" data-role="tab-why" role="tab" aria-selected="true">Why it matters</button>
+                            <button type="button" class="s_political_issue_tracker_dashboard__tab" data-role="tab-action" role="tab" aria-selected="false">Take action</button>
+                            <button type="button" class="s_political_issue_tracker_dashboard__tab" data-role="tab-map" role="tab" aria-selected="false">Support map</button>
+                        </div>
+                        <div class="s_political_issue_tracker_dashboard__panel" data-role="panel-why">
+                            <section class="s_political_issue_tracker_dashboard__card">
+                                <div data-role="video-content"></div>
+                            </section>
+                            <section class="s_political_issue_tracker_dashboard__card">
+                                <p class="s_political_issue_tracker_dashboard__section_label" data-role="why-label">Why it matters</p>
+                                <div data-role="why-content"></div>
+                            </section>
+                        </div>
+                        <div class="s_political_issue_tracker_dashboard__panel" data-role="panel-action" hidden="hidden">
+                            <section class="s_political_issue_tracker_dashboard__card">
+                                <p class="s_political_issue_tracker_dashboard__section_label" data-role="action-label">Take action</p>
+                                <div data-role="actions-content"></div>
+                            </section>
+                        </div>
+                        <div class="s_political_issue_tracker_dashboard__map_layout" data-role="panel-map" hidden="hidden">
+                            <section class="s_political_issue_tracker_dashboard__card">
+                                <p class="s_political_issue_tracker_dashboard__map_help" data-role="map-help">Select a state to show its representatives.</p>
+                                <div data-role="map-content"></div>
+                            </section>
+                            <section class="s_political_issue_tracker_dashboard__card">
+                                <div data-role="representatives-content"></div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="snippets" inherit_id="website.snippets" name="Political Issue Tracker Snippet">
+        <xpath expr="//snippets[@id='snippet_structure']/*[1]" position="before">
+            <t t-snippet="political_issue_tracker.s_political_issue_tracker_dashboard"
+               string="Political Issue Dashboard"
+               t-thumbnail="/political_issue_tracker/static/src/img/wbuilder/s_political_issue_tracker.svg"
+               group="content">
+                <keywords>politics advocacy representative issues dashboard chart tracker</keywords>
+            </t>
+        </xpath>
+    </template>
+</odoo>
