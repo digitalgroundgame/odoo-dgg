@@ -1,8 +1,8 @@
+import { Component, xml, useState, onWillStart, markup } from "@odoo/owl";
 import publicWidget from "@web/legacy/js/public/public_widget";
 import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
 
-// Standardized US tile-grid layout based on kristw/gridmap-layout-usa.
 const MAP_STATES = [
     { code: "AK", row: 0, col: 0 },
     { code: "ME", row: 0, col: 11 },
@@ -71,54 +71,19 @@ const STANCE_LABELS = {
     missing: _t("No data"),
 };
 
-function percentage(count, total) {
-    if (!total) {
-        return "0%";
-    }
-    return _t("%s%%", String(Math.round((count / total) * 100)));
-}
-
 function cssPercentage(count, total) {
-    if (!total) {
-        return "0%";
-    }
+    if (!total) return "0%";
     return `${Math.round((count / total) * 100)}%`;
 }
 
-function makeElement(tagName, className, text) {
-    const element = document.createElement(tagName);
-    if (className) {
-        element.className = className;
-    }
-    if (text !== undefined && text !== null) {
-        element.textContent = String(text);
-    }
-    return element;
-}
-
-function sortRepresentatives(representatives) {
-    return [...representatives].sort((left, right) => {
-        const leftState = left.state || "";
-        const rightState = right.state || "";
-        if (leftState !== rightState) {
-            return leftState.localeCompare(rightState);
-        }
-        return (left.name || "").localeCompare(right.name || "");
-    });
-}
-
 function getEmbedUrl(rawUrl) {
-    if (!rawUrl) {
-        return "";
-    }
-
+    if (!rawUrl) return "";
     let url;
     try {
         url = new URL(rawUrl);
     } catch {
         return "";
     }
-
     if (url.hostname.includes("youtube.com")) {
         const videoId = url.searchParams.get("v");
         return videoId ? `https://www.youtube.com/embed/${videoId}` : "";
@@ -131,8 +96,383 @@ function getEmbedUrl(rawUrl) {
         const videoId = url.pathname.replace(/\//g, "");
         return videoId ? `https://player.vimeo.com/video/${videoId}` : "";
     }
-
     return "";
+}
+
+function sortRepresentatives(representatives) {
+    return [...representatives].sort((a, b) => {
+        const cmp = (a.state || "").localeCompare(b.state || "");
+        return cmp !== 0 ? cmp : (a.name || "").localeCompare(b.name || "");
+    });
+}
+
+function getStateMajorities(representatives) {
+    const counts = {};
+    for (const rep of representatives) {
+        if (!rep.state_code) continue;
+        if (!counts[rep.state_code]) {
+            counts[rep.state_code] = { support: 0, oppose: 0, unknown: 0 };
+        }
+        const stance = rep.stance in counts[rep.state_code] ? rep.stance : "unknown";
+        counts[rep.state_code][stance]++;
+    }
+    const result = {};
+    for (const [code, c] of Object.entries(counts)) {
+        const entries = Object.entries(c);
+        const max = Math.max(...entries.map(([, v]) => v));
+        const winners = entries.filter(([, v]) => v === max && v > 0);
+        result[code] = winners.length === 1 ? winners[0][0] : "unknown";
+    }
+    return result;
+}
+
+class PoliticalIssueTrackerDashboard extends Component {
+    static template = xml`
+        <div class="s_political_issue_tracker_dashboard__inner">
+            <div class="s_political_issue_tracker_dashboard__hero">
+                <div class="s_political_issue_tracker_dashboard__hero_copy">
+                    <h2 class="display-5 mb-3">Track issue alignment across your representatives</h2>
+                    <p class="lead mb-0">
+                        Compare issue positions, understand why each issue matters, and explore support by state.
+                    </p>
+                </div>
+                <div class="s_political_issue_tracker_dashboard__hero_meta">
+                    <div>
+                        <span class="s_political_issue_tracker_dashboard__summary_label">Issues tracked</span>
+                        <strong class="s_political_issue_tracker_dashboard__summary_value"
+                                t-esc="state.issues.length"/>
+                    </div>
+                </div>
+            </div>
+
+            <t t-if="state.status === 'loading'">
+                <div class="s_political_issue_tracker_dashboard__status">
+                    Loading issue tracker data...
+                </div>
+            </t>
+
+            <t t-elif="state.status === 'error'">
+                <div class="s_political_issue_tracker_dashboard__status is-error">
+                    The issue tracker visualization is temporarily unavailable.
+                </div>
+            </t>
+
+            <t t-elif="state.issues.length === 0">
+                <div class="s_political_issue_tracker_dashboard__empty">
+                    <h3 class="h5 mb-2">No issues published yet</h3>
+                    <p class="mb-0">Add political issues and representative positions in the tracker to populate this block.</p>
+                </div>
+            </t>
+
+            <t t-else="">
+                <div class="s_political_issue_tracker_dashboard__card s_political_issue_tracker_dashboard__issue_header">
+                    <div class="s_political_issue_tracker_dashboard__select_wrap">
+                        <select class="form-select s_political_issue_tracker_dashboard__select"
+                                t-on-change="onIssueChange">
+                            <t t-foreach="state.issues" t-as="issue" t-key="issue_index">
+                                <option t-att-value="issue_index"
+                                        t-att-selected="issue_index === state.activeIssueIndex">
+                                    <t t-esc="issue.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="s_political_issue_tracker_dashboard__issue_intro">
+                        <p class="mb-0 s_political_issue_tracker_dashboard__summary_text">
+                            <t t-esc="activeIssue.total_positions"/> representatives mapped across this issue.
+                        </p>
+                    </div>
+                    <div class="s_political_issue_tracker_dashboard__stats">
+                        <div class="s_political_issue_tracker_dashboard__stat">
+                            <strong class="s_political_issue_tracker_dashboard__stat_value" t-esc="activeIssue.support_count"/>
+                            <span class="s_political_issue_tracker_dashboard__stat_label">Support</span>
+                        </div>
+                        <div class="s_political_issue_tracker_dashboard__stat">
+                            <strong class="s_political_issue_tracker_dashboard__stat_value" t-esc="activeIssue.unknown_count"/>
+                            <span class="s_political_issue_tracker_dashboard__stat_label">Unknown</span>
+                        </div>
+                        <div class="s_political_issue_tracker_dashboard__stat">
+                            <strong class="s_political_issue_tracker_dashboard__stat_value" t-esc="activeIssue.oppose_count"/>
+                            <span class="s_political_issue_tracker_dashboard__stat_label">Oppose</span>
+                        </div>
+                    </div>
+                    <div class="s_political_issue_tracker_dashboard__bar">
+                        <t t-foreach="stanceSegments" t-as="seg" t-key="seg.key">
+                            <div t-attf-class="s_political_issue_tracker_dashboard__bar_segment is-{{seg.key}}"
+                                 t-att-style="seg.style"
+                                 t-att-aria-label="seg.label"/>
+                        </t>
+                    </div>
+                    <div class="s_political_issue_tracker_dashboard__legend">
+                        <span class="s_political_issue_tracker_dashboard__legend_item is-support">Support</span>
+                        <span class="s_political_issue_tracker_dashboard__legend_item is-unknown">Unknown</span>
+                        <span class="s_political_issue_tracker_dashboard__legend_item is-oppose">Oppose</span>
+                    </div>
+                    <div class="s_political_issue_tracker_dashboard__party_list">
+                        <t t-foreach="partyPills" t-as="pill" t-key="pill.party">
+                            <span class="s_political_issue_tracker_dashboard__party_pill">
+                                <span class="s_political_issue_tracker_dashboard__party_name" t-esc="pill.label"/>
+                                <strong class="s_political_issue_tracker_dashboard__party_count" t-esc="pill.count"/>
+                            </span>
+                        </t>
+                    </div>
+                </div>
+
+                <div class="s_political_issue_tracker_dashboard__tabs_wrap">
+                    <div class="s_political_issue_tracker_dashboard__tabs" role="tablist">
+                        <button type="button"
+                                t-attf-class="s_political_issue_tracker_dashboard__tab {{state.activeTab === 'why' ? 'is-active' : ''}}"
+                                role="tab"
+                                t-att-aria-selected="state.activeTab === 'why' ? 'true' : 'false'"
+                                t-on-click="() => this.setTab('why')">Why it matters</button>
+                        <button type="button"
+                                t-attf-class="s_political_issue_tracker_dashboard__tab {{state.activeTab === 'action' ? 'is-active' : ''}}"
+                                role="tab"
+                                t-att-aria-selected="state.activeTab === 'action' ? 'true' : 'false'"
+                                t-on-click="() => this.setTab('action')">Take action</button>
+                        <button type="button"
+                                t-attf-class="s_political_issue_tracker_dashboard__tab {{state.activeTab === 'map' ? 'is-active' : ''}}"
+                                role="tab"
+                                t-att-aria-selected="state.activeTab === 'map' ? 'true' : 'false'"
+                                t-on-click="() => this.setTab('map')">Support map</button>
+                    </div>
+
+                    <t t-if="state.activeTab === 'why'">
+                        <div class="s_political_issue_tracker_dashboard__panel">
+                            <section class="s_political_issue_tracker_dashboard__card">
+                                <t t-if="embedUrl">
+                                    <div class="s_political_issue_tracker_dashboard__video">
+                                        <iframe t-att-src="embedUrl"
+                                                title="Issue overview video"
+                                                loading="lazy"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                referrerpolicy="strict-origin-when-cross-origin"
+                                                allowfullscreen="true"/>
+                                    </div>
+                                </t>
+                                <t t-elif="activeIssue.why_it_matters_video_url">
+                                    <p class="mb-0 s_political_issue_tracker_dashboard__empty_copy">This video link cannot be embedded here.</p>
+                                    <a class="btn btn-outline-primary btn-sm mt-3"
+                                       t-att-href="activeIssue.why_it_matters_video_url">Open video</a>
+                                </t>
+                                <t t-else="">
+                                    <p class="mb-0 s_political_issue_tracker_dashboard__empty_copy">No video has been added for this issue.</p>
+                                </t>
+                            </section>
+                            <section class="s_political_issue_tracker_dashboard__card">
+                                <p class="s_political_issue_tracker_dashboard__section_label">Why it matters</p>
+                                <div class="s_political_issue_tracker_dashboard__description">
+                                    <t t-if="activeIssue.why_it_matters_html">
+                                        <t t-out="activeIssue.why_it_matters_html"/>
+                                    </t>
+                                    <t t-else="">
+                                        <p>No issue background has been added yet.</p>
+                                    </t>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+
+                    <t t-if="state.activeTab === 'action'">
+                        <div class="s_political_issue_tracker_dashboard__panel">
+                            <section class="s_political_issue_tracker_dashboard__card">
+                                <p class="s_political_issue_tracker_dashboard__section_label">Take action</p>
+                                <div class="row g-3">
+                                    <t t-if="activeIssue.action_steps.length === 0">
+                                        <div class="col-12">
+                                            <p class="mb-0 s_political_issue_tracker_dashboard__empty_copy">No action steps are available for this issue yet.</p>
+                                        </div>
+                                    </t>
+                                    <t t-foreach="activeIssue.action_steps" t-as="step" t-key="step_index">
+                                        <div class="col-md-6">
+                                            <div class="s_political_issue_tracker_dashboard__action">
+                                                <h4 class="h6 mb-2" t-esc="step.title"/>
+                                                <div class="s_political_issue_tracker_dashboard__action_body"
+                                                     t-out="step.body_html"/>
+                                                <t t-if="step.link_url and step.link_title">
+                                                    <a class="btn btn-outline-primary btn-sm mt-3"
+                                                       t-att-href="step.link_url"
+                                                       t-esc="step.link_title"/>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+
+                    <t t-if="state.activeTab === 'map'">
+                        <div t-attf-class="s_political_issue_tracker_dashboard__map_layout"
+                             t-att-style="!state.activeStateCode ? 'grid-template-columns: 1fr' : ''">
+                            <section class="s_political_issue_tracker_dashboard__card">
+                                <p class="s_political_issue_tracker_dashboard__map_help">Select a state to show its representatives.</p>
+                                <div class="s_political_issue_tracker_dashboard__us_map">
+                                    <t t-foreach="mapStates" t-as="ms" t-key="ms.code">
+                                        <button type="button"
+                                                t-attf-class="s_political_issue_tracker_dashboard__state is-{{ms.majority}} {{state.activeStateCode === ms.code ? 'is-active' : ''}}"
+                                                t-att-style="'grid-row:' + (ms.row + 1) + ';grid-column:' + (ms.col + 1)"
+                                                t-att-aria-label="ms.code + ': ' + ms.majorityLabel"
+                                                t-on-click="() => this.toggleState(ms.code)"
+                                                t-esc="ms.code"/>
+                                    </t>
+                                </div>
+                                <button type="button"
+                                        class="btn btn-link p-0 s_political_issue_tracker_dashboard__clear"
+                                        t-att-disabled="!state.activeStateCode"
+                                        t-on-click="() => this.state.activeStateCode = ''">
+                                    <t t-if="state.activeStateCode">Clear state filter</t>
+                                    <t t-else="">Showing all states</t>
+                                </button>
+                            </section>
+                            <section class="s_political_issue_tracker_dashboard__card"
+                                     t-if="state.activeStateCode">
+                                <p class="s_political_issue_tracker_dashboard__section_label">
+                                    Representatives in <t t-esc="state.activeStateCode"/>
+                                </p>
+                                <div class="s_political_issue_tracker_dashboard__representative_list">
+                                    <t t-foreach="filteredRepresentatives" t-as="rep" t-key="rep_index">
+                                        <article t-attf-class="s_political_issue_tracker_dashboard__representative is-{{rep.stance}}">
+                                            <div class="s_political_issue_tracker_dashboard__representative_heading">
+                                                <div>
+                                                    <h4 class="h6 mb-1" t-esc="rep.name"/>
+                                                    <p class="mb-0 s_political_issue_tracker_dashboard__representative_meta">
+                                                        <t t-esc="rep.state or 'Unknown state'"/>, <t t-esc="rep.district or 'District unavailable'"/>
+                                                    </p>
+                                                </div>
+                                                <span t-attf-class="s_political_issue_tracker_dashboard__stance_badge is-{{rep.stance}}"
+                                                      t-esc="stanceLabel(rep.stance)"/>
+                                            </div>
+                                            <p class="s_political_issue_tracker_dashboard__representative_party"
+                                               t-esc="partyLabel(rep.party)"/>
+                                            <blockquote class="s_political_issue_tracker_dashboard__quote"
+                                                        t-esc="rep.quote or 'No public quote recorded.'"/>
+                                            <p class="mb-0 s_political_issue_tracker_dashboard__quote_attribution"
+                                               t-esc="rep.quote_attribution or 'Source pending'"/>
+                                        </article>
+                                    </t>
+                                    <t t-if="filteredRepresentatives.length === 0">
+                                        <p class="mb-0 s_political_issue_tracker_dashboard__empty_copy">
+                                            No representatives are mapped for this issue in the selected state.
+                                        </p>
+                                    </t>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </div>
+    `;
+
+    setup() {
+        this.state = useState({
+            status: "loading",
+            issues: [],
+            activeIssueIndex: 0,
+            activeTab: "why",
+            activeStateCode: "",
+        });
+
+        onWillStart(async () => {
+            try {
+                const endpoint = this.props.endpoint;
+                const response = await rpc(endpoint, {});
+                const issues = (response.issues || []).map((issue) => ({
+                    ...issue,
+                    why_it_matters_html: issue.why_it_matters_html
+                        ? markup(issue.why_it_matters_html)
+                        : "",
+                    action_steps: (issue.action_steps || []).map((step) => ({
+                        ...step,
+                        body_html: step.body_html ? markup(step.body_html) : "",
+                    })),
+                    representatives: sortRepresentatives(issue.representatives || []),
+                }));
+                this.state.issues = issues;
+                this.state.status = "ready";
+            } catch (e) {
+                console.error("Political issue tracker failed to load", e);
+                this.state.status = "error";
+            }
+        });
+    }
+
+    get activeIssue() {
+        return this.state.issues[this.state.activeIssueIndex] || {};
+    }
+
+    get embedUrl() {
+        return getEmbedUrl(this.activeIssue.why_it_matters_video_url);
+    }
+
+    get stanceSegments() {
+        const issue = this.activeIssue;
+        const total = issue.total_positions || 0;
+        return ["support", "unknown", "oppose"].map((key) => {
+            const count = issue[`${key}_count`] || 0;
+            const pct = cssPercentage(count, total);
+            return {
+                key,
+                style: `width:${pct};flex-basis:${pct};flex-grow:0;flex-shrink:0`,
+                label: `${STANCE_LABELS[key]}: ${count}`,
+            };
+        });
+    }
+
+    get partyPills() {
+        const counts = this.activeIssue.party_counts || {};
+        return Object.entries(counts)
+            .filter(([, count]) => count > 0)
+            .map(([party, count]) => ({
+                party,
+                label: PARTY_LABELS[party] || PARTY_LABELS.other,
+                count,
+            }));
+    }
+
+    get mapStates() {
+        const majorities = getStateMajorities(this.activeIssue.representatives || []);
+        return MAP_STATES.map((s) => {
+            const majority = majorities[s.code] || "missing";
+            return {
+                ...s,
+                majority,
+                majorityLabel: STANCE_LABELS[majority] || STANCE_LABELS.unknown,
+            };
+        });
+    }
+
+    get filteredRepresentatives() {
+        const reps = this.activeIssue.representatives || [];
+        if (!this.state.activeStateCode) return reps;
+        return reps.filter((r) => r.state_code === this.state.activeStateCode);
+    }
+
+    stanceLabel(stance) {
+        return STANCE_LABELS[stance] || STANCE_LABELS.unknown;
+    }
+
+    partyLabel(party) {
+        return PARTY_LABELS[party] || PARTY_LABELS.other;
+    }
+
+    onIssueChange(ev) {
+        this.state.activeIssueIndex = Number(ev.target.value);
+        this.state.activeStateCode = "";
+        this.state.activeTab = "why";
+    }
+
+    setTab(tab) {
+        this.state.activeTab = tab;
+        if (tab !== "map") {
+            this.state.activeStateCode = "";
+        }
+    }
+
+    toggleState(code) {
+        this.state.activeStateCode = this.state.activeStateCode === code ? "" : code;
+    }
 }
 
 publicWidget.registry.PoliticalIssueTrackerDashboard = publicWidget.Widget.extend({
@@ -140,764 +480,17 @@ publicWidget.registry.PoliticalIssueTrackerDashboard = publicWidget.Widget.exten
 
     async start() {
         await this._super(...arguments);
-        this.issues = [];
-        this.activeIssueIndex = 0;
-        this.activeTab = "why";
-        this.activeStateCode = "";
-        this.issueSelectId = `pit-issue-select-${Math.random().toString(36).slice(2, 10)}`;
-        await this._loadIssues();
-    },
-
-    async _loadIssues() {
-        const status = this.el.querySelector("[data-role='status']");
-        const app = this.el.querySelector("[data-role='app']");
-        const issueCount = this.el.querySelector("[data-role='issue-count']");
-        const representativeCount = this.el.querySelector("[data-role='representative-count']");
-
-        try {
-            const endpoint = this.el.dataset.issuesEndpoint;
-            const response = await rpc(endpoint, {});
-            const issues = (response.issues || []).map((issue) => ({
-                ...issue,
-                representatives: sortRepresentatives(issue.representatives || []),
-            }));
-
-            this.issues = issues;
-
-            if (issueCount) {
-                issueCount.textContent = String(issues.length);
-            }
-            if (representativeCount) {
-                representativeCount.textContent = String(
-                    issues.reduce((max, issue) => Math.max(max, issue.total_positions || 0), 0)
-                );
-            }
-
-            if (status) {
-                status.remove();
-            }
-
-            if (!issues.length) {
-                if (app) {
-                    this._renderEmptyState(app);
-                }
-                return;
-            }
-
-            if (app) {
-                this._renderApp();
-            }
-        } catch (error) {
-            console.error("Political issue tracker snippet failed to load", error);
-            if (status) {
-                status.textContent = _t("The issue tracker visualization is temporarily unavailable.");
-                status.classList.add("is-error");
-            }
-        }
-    },
-
-    _renderEmptyState(container) {
-        const column = makeElement("div", "col-12");
-        const card = makeElement("div", "s_political_issue_tracker_dashboard__empty");
-        const title = makeElement("h3", "h5 mb-2", _t("No issues published yet"));
-        const body = makeElement(
-            "p",
-            "mb-0",
-            _t("Add political issues and representative positions in the tracker to populate this block.")
-        );
-
-        card.append(title, body);
-        column.append(card);
-        container.append(column);
-    },
-
-    _renderApp() {
-        const app = this.el.querySelector("[data-role='app']");
-        const issue = this.issues[this.activeIssueIndex];
-        app.hidden = false;
-
-        const selectLabel = app.querySelector("[data-role='select-label']");
-        const select = app.querySelector("[data-role='issue-select']");
-        const issueTitle = app.querySelector("[data-role='issue-title']");
-        const issueSummary = app.querySelector("[data-role='issue-summary']");
-        const issueStats = app.querySelector("[data-role='issue-stats']");
-        const issueBar = app.querySelector("[data-role='issue-bar']");
-        const issueCoverage = app.querySelector("[data-role='issue-coverage']");
-        const tabWhy = app.querySelector("[data-role='tab-why']");
-        const tabAction = app.querySelector("[data-role='tab-action']");
-        const tabMap = app.querySelector("[data-role='tab-map']");
-        const panelWhy = app.querySelector("[data-role='panel-why']");
-        const panelAction = app.querySelector("[data-role='panel-action']");
-        const panelMap = app.querySelector("[data-role='panel-map']");
-        const videoContent = app.querySelector("[data-role='video-content']");
-        const whyContent = app.querySelector("[data-role='why-content']");
-        const actionsContent = app.querySelector("[data-role='actions-content']");
-        const mapContent = app.querySelector("[data-role='map-content']");
-        const clearFilter = app.querySelector("[data-role='clear-filter']");
-        const representativesTitle = app.querySelector("[data-role='representatives-title']");
-        const representativesContent = app.querySelector("[data-role='representatives-content']");
-
-        if (selectLabel) {
-            selectLabel.setAttribute("for", this.issueSelectId);
-        }
-        select.id = this.issueSelectId;
-        select.replaceChildren();
-        this.issues.forEach((entry, index) => {
-            const option = document.createElement("option");
-            option.value = String(index);
-            option.textContent = entry.name;
-            option.selected = index === this.activeIssueIndex;
-            select.append(option);
+        const container = this.el.querySelector(".container");
+        const { mount: owlMount } = owl;
+        this.owlApp = await owlMount(PoliticalIssueTrackerDashboard, container, {
+            props: { endpoint: this.el.dataset.issuesEndpoint },
         });
-        select.onchange = (event) => {
-            this.activeIssueIndex = Number(event.target.value);
-            this.activeStateCode = "";
-            this.activeTab = "why";
-            this._renderApp();
-        };
+    },
 
-        if (issueTitle) {
-            issueTitle.textContent = issue.name;
+    destroy() {
+        if (this.owlApp) {
+            this.owlApp.destroy();
         }
-        issueSummary.textContent = _t(
-            "%s representatives mapped across this issue.",
-            String(issue.total_positions || 0)
-        );
-
-        issueStats.replaceChildren(
-            this._renderStat(_t("Support"), issue.support_count),
-            this._renderStat(_t("Unknown"), issue.unknown_count),
-            this._renderStat(_t("Oppose"), issue.oppose_count)
-        );
-
-        issueBar.replaceChildren();
-        [
-            ["support", issue.support_count],
-            ["unknown", issue.unknown_count],
-            ["oppose", issue.oppose_count],
-        ].forEach(([key, count]) => {
-            const segment = makeElement("div", `s_political_issue_tracker_dashboard__bar_segment is-${key}`);
-            const share = cssPercentage(count, issue.total_positions);
-            segment.style.width = share;
-            segment.style.flexBasis = share;
-            segment.style.flexGrow = "0";
-            segment.style.flexShrink = "0";
-            segment.setAttribute(
-                "aria-label",
-                _t("%s: %s (%s)", STANCE_LABELS[key], String(count), percentage(count, issue.total_positions))
-            );
-            issueBar.append(segment);
-        });
-
-        issueCoverage.replaceChildren();
-        Object.entries(issue.party_counts || {}).forEach(([party, count]) => {
-            if (!count) {
-                return;
-            }
-            const pill = makeElement("span", "s_political_issue_tracker_dashboard__party_pill");
-            pill.append(
-                makeElement("span", "s_political_issue_tracker_dashboard__party_name", PARTY_LABELS[party] || PARTY_LABELS.other),
-                makeElement("strong", "s_political_issue_tracker_dashboard__party_count", String(count))
-            );
-            issueCoverage.append(pill);
-        });
-
-        if (tabWhy) {
-            tabWhy.classList.toggle("is-active", this.activeTab === "why");
-            tabWhy.setAttribute("aria-selected", this.activeTab === "why" ? "true" : "false");
-            tabWhy.onclick = () => {
-                this.activeTab = "why";
-                this.activeStateCode = "";
-                this._renderApp();
-            };
-        }
-        if (tabAction) {
-            tabAction.classList.toggle("is-active", this.activeTab === "action");
-            tabAction.setAttribute("aria-selected", this.activeTab === "action" ? "true" : "false");
-            tabAction.onclick = () => {
-                this.activeTab = "action";
-                this.activeStateCode = "";
-                this._renderApp();
-            };
-        }
-        if (tabMap) {
-            tabMap.classList.toggle("is-active", this.activeTab === "map");
-            tabMap.setAttribute("aria-selected", this.activeTab === "map" ? "true" : "false");
-            tabMap.onclick = () => {
-                this.activeTab = "map";
-                this._renderApp();
-            };
-        }
-
-        if (panelWhy) {
-            panelWhy.hidden = this.activeTab !== "why";
-        }
-        if (panelAction) {
-            panelAction.hidden = this.activeTab !== "action";
-        }
-        if (panelMap) {
-            panelMap.hidden = this.activeTab !== "map";
-        }
-
-        videoContent.replaceChildren(...this._renderVideoContent(issue.why_it_matters_video_url));
-        whyContent.replaceChildren(this._renderStoryContent(issue.why_it_matters_html));
-        actionsContent.replaceChildren(this._renderActionsContent(issue.action_steps || []));
-        mapContent.replaceChildren(this._renderTileMap(this._getStateMajorities(issue.representatives || [])));
-
-        if (clearFilter) {
-            clearFilter.textContent = this.activeStateCode
-                ? _t("Clear state filter")
-                : _t("Showing all states");
-            clearFilter.disabled = !this.activeStateCode;
-            clearFilter.onclick = () => {
-                this.activeStateCode = "";
-                this._renderApp();
-            };
-        }
-
-        if (representativesTitle) {
-            representativesTitle.textContent = this.activeStateCode
-                ? _t("Representatives in %s", this.activeStateCode)
-                : _t("All representative positions");
-        }
-        const representativesCard = representativesContent?.closest(".s_political_issue_tracker_dashboard__card");
-        if (representativesCard && panelMap) {
-            const hasStateFilter = Boolean(this.activeStateCode);
-            representativesCard.hidden = !hasStateFilter;
-            panelMap.style.gridTemplateColumns = hasStateFilter ? "" : "1fr";
-        }
-        representativesContent.replaceChildren(this._renderRepresentativesContent(issue));
-    },
-
-    _label(key, fallback) {
-        const node = this.el.querySelector(`[data-label-key='${key}']`);
-        return node?.textContent?.trim() || fallback;
-    },
-
-    _renderStat(label, value) {
-        const item = makeElement("div", "s_political_issue_tracker_dashboard__stat");
-        const count = makeElement("strong", "s_political_issue_tracker_dashboard__stat_value", String(value));
-        const caption = makeElement("span", "s_political_issue_tracker_dashboard__stat_label", label);
-        item.append(count, caption);
-        return item;
-    },
-
-    _renderIssueExplorer(issue) {
-        const wrapper = makeElement("div", "s_political_issue_tracker_dashboard__explorer");
-        wrapper.append(
-            this._renderIssueToolbar(),
-            this._renderIssueHeader(issue),
-            this._renderTabs(issue)
-        );
-        return wrapper;
-    },
-
-    _renderIssueToolbar() {
-        const toolbar = makeElement("div", "s_political_issue_tracker_dashboard__toolbar");
-        const selectWrap = makeElement("div", "s_political_issue_tracker_dashboard__select_wrap");
-        const label = makeElement(
-            "label",
-            "s_political_issue_tracker_dashboard__section_label",
-            this._label("select_issue", _t("Select issue"))
-        );
-        label.setAttribute("for", this.issueSelectId);
-        const select = makeElement("select", "form-select s_political_issue_tracker_dashboard__select");
-        select.id = this.issueSelectId;
-        this.issues.forEach((issue, index) => {
-            const option = document.createElement("option");
-            option.value = String(index);
-            option.textContent = issue.name;
-            option.selected = index === this.activeIssueIndex;
-            select.append(option);
-        });
-        select.addEventListener("change", (event) => {
-            this.activeIssueIndex = Number(event.target.value);
-            this.activeStateCode = "";
-            this.activeTab = "why";
-            this._renderApp();
-        });
-        selectWrap.append(label, select);
-        toolbar.append(selectWrap, this._renderLegend());
-        return toolbar;
-    },
-
-    _renderLegend() {
-        const legend = makeElement("div", "s_political_issue_tracker_dashboard__legend");
-        [
-            ["support", this._label("support_majority", _t("Support majority"))],
-            ["oppose", this._label("oppose_majority", _t("Oppose majority"))],
-            ["unknown", this._label("mixed_or_unknown", _t("Mixed or unknown"))],
-            ["missing", this._label("no_data_yet", _t("No data yet"))],
-        ].forEach(([key, label]) => {
-            legend.append(makeElement("span", `s_political_issue_tracker_dashboard__legend_item is-${key}`, label));
-        });
-        return legend;
-    },
-
-    _renderIssueHeader(issue) {
-        const header = makeElement("div", "s_political_issue_tracker_dashboard__card s_political_issue_tracker_dashboard__issue_header");
-        const intro = makeElement("div", "s_political_issue_tracker_dashboard__issue_intro");
-        intro.append(makeElement("h3", "mb-2", issue.name));
-        const summary = makeElement("p", "mb-0 s_political_issue_tracker_dashboard__summary_text");
-        summary.textContent = _t(
-            "%s representatives mapped across this issue.",
-            String(issue.total_positions || 0)
-        );
-        intro.append(summary);
-
-        const stats = makeElement("div", "s_political_issue_tracker_dashboard__stats");
-        stats.append(
-            this._renderStat(_t("Support"), issue.support_count),
-            this._renderStat(_t("Unknown"), issue.unknown_count),
-            this._renderStat(_t("Oppose"), issue.oppose_count)
-        );
-
-        const bar = makeElement("div", "s_political_issue_tracker_dashboard__bar");
-        [
-            ["support", issue.support_count],
-            ["unknown", issue.unknown_count],
-            ["oppose", issue.oppose_count],
-        ].forEach(([key, count]) => {
-            const segment = makeElement("div", `s_political_issue_tracker_dashboard__bar_segment is-${key}`);
-            const share = cssPercentage(count, issue.total_positions);
-            segment.style.width = share;
-            segment.style.flexBasis = share;
-            segment.style.flexGrow = "0";
-            segment.style.flexShrink = "0";
-            segment.setAttribute(
-                "aria-label",
-                _t("%s: %s (%s)", STANCE_LABELS[key], String(count), percentage(count, issue.total_positions))
-            );
-            bar.append(segment);
-        });
-
-        const coverage = makeElement("div", "s_political_issue_tracker_dashboard__party_list");
-        Object.entries(issue.party_counts || {}).forEach(([party, count]) => {
-            if (!count) {
-                return;
-            }
-            const pill = makeElement("span", "s_political_issue_tracker_dashboard__party_pill");
-            pill.append(
-                makeElement("span", "s_political_issue_tracker_dashboard__party_name", PARTY_LABELS[party] || PARTY_LABELS.other),
-                makeElement("strong", "s_political_issue_tracker_dashboard__party_count", String(count))
-            );
-            coverage.append(pill);
-        });
-
-        header.append(intro, stats, bar, coverage);
-        return header;
-    },
-
-    _renderTabs(issue) {
-        const wrapper = makeElement("div", "s_political_issue_tracker_dashboard__tabs_wrap");
-        const tabList = makeElement("div", "s_political_issue_tracker_dashboard__tabs");
-        tabList.setAttribute("role", "tablist");
-        [
-            ["why", this._label("why_tab", _t("Why it matters"))],
-            ["map", this._label("map_tab", _t("Support map"))],
-        ].forEach(([key, label]) => {
-            const tab = makeElement(
-                "button",
-                `s_political_issue_tracker_dashboard__tab${this.activeTab === key ? " is-active" : ""}`,
-                label
-            );
-            tab.type = "button";
-            tab.setAttribute("role", "tab");
-            tab.setAttribute("aria-selected", this.activeTab === key ? "true" : "false");
-            tab.addEventListener("click", () => {
-                this.activeTab = key;
-                if (key !== "map") {
-                    this.activeStateCode = "";
-                }
-                this._renderApp();
-            });
-            tabList.append(tab);
-        });
-
-        const panel = this.activeTab === "map" ? this._renderSupportMap(issue) : this._renderWhyItMatters(issue);
-        wrapper.append(tabList, panel);
-        return wrapper;
-    },
-
-    _renderWhyItMatters(issue) {
-        const panel = makeElement("div", "s_political_issue_tracker_dashboard__panel");
-        panel.append(
-            this._renderVideoEmbed(issue.why_it_matters_video_url),
-            this._renderStory(issue.why_it_matters_html),
-            this._renderActions(issue.action_steps || [])
-        );
-        return panel;
-    },
-
-    _renderVideoContent(videoUrl) {
-        const embedUrl = getEmbedUrl(videoUrl);
-        if (embedUrl) {
-            const frameWrap = makeElement("div", "s_political_issue_tracker_dashboard__video");
-            const frame = document.createElement("iframe");
-            frame.src = embedUrl;
-            frame.title = this._label("issue_overview_video", _t("Issue overview video"));
-            frame.loading = "lazy";
-            frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-            frame.referrerPolicy = "strict-origin-when-cross-origin";
-            frame.allowFullscreen = true;
-            frameWrap.append(frame);
-            return [frameWrap];
-        }
-
-        const empty = makeElement(
-            "p",
-            "mb-0 s_political_issue_tracker_dashboard__empty_copy",
-            videoUrl ? _t("This video link cannot be embedded here.") : _t("No video has been added for this issue.")
-        );
-        if (!videoUrl) {
-            return [empty];
-        }
-        const link = makeElement(
-            "a",
-            "btn btn-outline-primary btn-sm mt-3",
-            this._label("open_video", _t("Open video"))
-        );
-        link.href = videoUrl;
-        return [empty, link];
-    },
-
-    _renderStoryContent(whyItMattersHtml) {
-        const description = makeElement("div", "s_political_issue_tracker_dashboard__description");
-        description.innerHTML = whyItMattersHtml || `<p>${_t("No issue background has been added yet.")}</p>`;
-        return description;
-    },
-
-    _renderActionsContent(actionSteps) {
-        const list = makeElement("div", "row g-3");
-        actionSteps.forEach((step) => {
-            const column = makeElement("div", "col-md-6");
-            const card = makeElement("div", "s_political_issue_tracker_dashboard__action");
-            const heading = makeElement("h4", "h6 mb-2", step.title);
-            const body = makeElement("div", "s_political_issue_tracker_dashboard__action_body");
-            body.innerHTML = step.body_html || "";
-            card.append(heading, body);
-            if (step.link_url && step.link_title) {
-                const link = makeElement("a", "btn btn-outline-primary btn-sm mt-3", step.link_title);
-                link.href = step.link_url;
-                card.append(link);
-            }
-            column.append(card);
-            list.append(column);
-        });
-        if (!list.children.length) {
-            const empty = makeElement("div", "col-12");
-            empty.append(
-                makeElement(
-                    "p",
-                    "mb-0 s_political_issue_tracker_dashboard__empty_copy",
-                    _t("No action steps are available for this issue yet.")
-                )
-            );
-            list.append(empty);
-        }
-        return list;
-    },
-
-    _renderRepresentativesContent(issue) {
-        const wrapper = makeElement("div");
-        const list = makeElement("div", "s_political_issue_tracker_dashboard__representative_list");
-        const representatives = (issue.representatives || []).filter((representative) => {
-            return !this.activeStateCode || representative.state_code === this.activeStateCode;
-        });
-        if (!representatives.length) {
-            wrapper.append(
-                makeElement(
-                    "p",
-                    "mb-0 s_political_issue_tracker_dashboard__empty_copy",
-                    this.activeStateCode
-                        ? _t("No representatives are mapped for this issue in the selected state.")
-                        : _t("No representatives are mapped for this issue yet.")
-                )
-            );
-            return wrapper;
-        }
-        representatives.forEach((representative) => {
-            list.append(this._renderRepresentativeCard(representative));
-        });
-        wrapper.append(list);
-        return wrapper;
-    },
-
-    _renderVideoEmbed(videoUrl) {
-        const wrapper = makeElement("section", "s_political_issue_tracker_dashboard__card");
-        wrapper.append(
-            makeElement(
-                "p",
-                "s_political_issue_tracker_dashboard__section_label",
-                this._label("video", _t("Video"))
-            )
-        );
-        const embedUrl = getEmbedUrl(videoUrl);
-
-        if (embedUrl) {
-            const frameWrap = makeElement("div", "s_political_issue_tracker_dashboard__video");
-            const frame = document.createElement("iframe");
-            frame.src = embedUrl;
-            frame.title = this._label("issue_overview_video", _t("Issue overview video"));
-            frame.loading = "lazy";
-            frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-            frame.referrerPolicy = "strict-origin-when-cross-origin";
-            frame.allowFullscreen = true;
-            frameWrap.append(frame);
-            wrapper.append(frameWrap);
-            return wrapper;
-        }
-
-        const empty = makeElement(
-            "p",
-            "mb-0 s_political_issue_tracker_dashboard__empty_copy",
-            videoUrl ? _t("This video link cannot be embedded here.") : _t("No video has been added for this issue.")
-        );
-        wrapper.append(empty);
-
-        if (videoUrl) {
-            const link = makeElement(
-                "a",
-                "btn btn-outline-primary btn-sm mt-3",
-                this._label("open_video", _t("Open video"))
-            );
-            link.href = videoUrl;
-            wrapper.append(link);
-        }
-        return wrapper;
-    },
-
-    _renderStory(whyItMattersHtml) {
-        const wrapper = makeElement("section", "s_political_issue_tracker_dashboard__card");
-        wrapper.append(
-            makeElement(
-                "p",
-                "s_political_issue_tracker_dashboard__section_label",
-                this._label("why_section", _t("Why it matters"))
-            )
-        );
-        const description = makeElement("div", "s_political_issue_tracker_dashboard__description");
-        description.innerHTML = whyItMattersHtml || `<p>${_t("No issue background has been added yet.")}</p>`;
-        wrapper.append(description);
-        return wrapper;
-    },
-
-    _renderActions(actionSteps) {
-        const wrapper = makeElement("section", "s_political_issue_tracker_dashboard__card");
-        wrapper.append(
-            makeElement(
-                "p",
-                "s_political_issue_tracker_dashboard__section_label",
-                this._label("take_action", _t("Take action"))
-            )
-        );
-        const list = makeElement("div", "row g-3");
-
-        actionSteps.forEach((step) => {
-            const column = makeElement("div", "col-md-6");
-            const card = makeElement("div", "s_political_issue_tracker_dashboard__action");
-            const heading = makeElement("h4", "h6 mb-2", step.title);
-            const body = makeElement("div", "s_political_issue_tracker_dashboard__action_body");
-            body.innerHTML = step.body_html || "";
-            card.append(heading, body);
-
-            if (step.link_url && step.link_title) {
-                const link = makeElement("a", "btn btn-outline-primary btn-sm mt-3", step.link_title);
-                link.href = step.link_url;
-                card.append(link);
-            }
-
-            column.append(card);
-            list.append(column);
-        });
-
-        if (!list.children.length) {
-            const empty = makeElement("div", "col-12");
-            empty.append(
-                makeElement(
-                    "p",
-                    "mb-0 s_political_issue_tracker_dashboard__empty_copy",
-                    _t("No action steps are available for this issue yet.")
-                )
-            );
-            list.append(empty);
-        }
-
-        wrapper.append(list);
-        return wrapper;
-    },
-
-    _renderSupportMap(issue) {
-        const panel = makeElement("div", "s_political_issue_tracker_dashboard__map_layout");
-        panel.append(this._renderMap(issue), this._renderStateRepresentatives(issue));
-        return panel;
-    },
-
-    _renderMap(issue) {
-        const section = makeElement("section", "s_political_issue_tracker_dashboard__card");
-        section.append(
-            makeElement(
-                "p",
-                "s_political_issue_tracker_dashboard__section_label",
-                this._label("support_by_state", _t("Support by state"))
-            )
-        );
-
-        const helper = makeElement(
-            "p",
-            "s_political_issue_tracker_dashboard__map_help",
-            this._label("select_state_filter", _t("Select a state to filter the representatives list."))
-        );
-        section.append(helper);
-
-        const stateMajorities = this._getStateMajorities(issue.representatives || []);
-        const map = this._renderTileMap(stateMajorities);
-
-        const clear = makeElement("button", "btn btn-link p-0 s_political_issue_tracker_dashboard__clear");
-        clear.type = "button";
-        clear.textContent = this.activeStateCode
-            ? this._label("clear_state_filter", _t("Clear state filter"))
-            : this._label("showing_all_states", _t("Showing all states"));
-        clear.disabled = !this.activeStateCode;
-        clear.addEventListener("click", () => {
-            this.activeStateCode = "";
-            this._renderApp();
-        });
-
-        section.append(map, clear);
-        return section;
-    },
-
-    _renderTileMap(stateMajorities) {
-        const wrapper = makeElement("div", "s_political_issue_tracker_dashboard__us_map");
-        MAP_STATES.forEach((state) => {
-            const majority = stateMajorities[state.code] || "missing";
-            const button = makeElement(
-                "button",
-                `s_political_issue_tracker_dashboard__state is-${majority}${this.activeStateCode === state.code ? " is-active" : ""}`
-            );
-            button.type = "button";
-            button.style.gridRow = String(state.row + 1);
-            button.style.gridColumn = String(state.col + 1);
-            button.setAttribute(
-                "aria-label",
-                _t("%s: %s", state.code, STANCE_LABELS[majority] || STANCE_LABELS.unknown)
-            );
-            button.textContent = state.code;
-            button.addEventListener("click", () => {
-                this.activeStateCode = this.activeStateCode === state.code ? "" : state.code;
-                this._renderApp();
-            });
-            wrapper.append(button);
-        });
-        return wrapper;
-    },
-
-    _renderStateRepresentatives(issue) {
-        const section = makeElement("section", "s_political_issue_tracker_dashboard__card");
-        const title = makeElement("p", "s_political_issue_tracker_dashboard__section_label");
-        title.textContent = this.activeStateCode
-            ? _t("Representatives in %s", this.activeStateCode)
-            : this._label("all_representative_positions", _t("All representative positions"));
-        section.append(title);
-
-        const list = makeElement("div", "s_political_issue_tracker_dashboard__representative_list");
-        const representatives = (issue.representatives || []).filter((representative) => {
-            return !this.activeStateCode || representative.state_code === this.activeStateCode;
-        });
-
-        if (!representatives.length) {
-            section.append(
-                makeElement(
-                    "p",
-                    "mb-0 s_political_issue_tracker_dashboard__empty_copy",
-                    this.activeStateCode
-                        ? _t("No representatives are mapped for this issue in the selected state.")
-                        : _t("No representatives are mapped for this issue yet.")
-                )
-            );
-            return section;
-        }
-
-        representatives.forEach((representative) => {
-            list.append(this._renderRepresentativeCard(representative));
-        });
-
-        section.append(list);
-        return section;
-    },
-
-    _renderRepresentativeCard(representative) {
-        const card = makeElement(
-            "article",
-            `s_political_issue_tracker_dashboard__representative is-${representative.stance}`
-        );
-        const heading = makeElement("div", "s_political_issue_tracker_dashboard__representative_heading");
-        const nameBlock = makeElement("div");
-        nameBlock.append(
-            makeElement("h4", "h6 mb-1", representative.name),
-            makeElement(
-                "p",
-                "mb-0 s_political_issue_tracker_dashboard__representative_meta",
-                _t(
-                    "%s, %s",
-                    representative.state || _t("Unknown state"),
-                    representative.district || _t("District unavailable")
-                )
-            )
-        );
-        const badge = makeElement(
-            "span",
-            `s_political_issue_tracker_dashboard__stance_badge is-${representative.stance}`,
-            STANCE_LABELS[representative.stance] || STANCE_LABELS.unknown
-        );
-        heading.append(nameBlock, badge);
-
-        const party = makeElement(
-            "p",
-            "s_political_issue_tracker_dashboard__representative_party",
-            PARTY_LABELS[representative.party] || PARTY_LABELS.other
-        );
-        const quote = makeElement(
-            "blockquote",
-            "s_political_issue_tracker_dashboard__quote",
-            representative.quote || _t("No public quote recorded.")
-        );
-        const attribution = makeElement(
-            "p",
-            "mb-0 s_political_issue_tracker_dashboard__quote_attribution",
-            representative.quote_attribution || _t("Source pending")
-        );
-
-        card.append(heading, party, quote, attribution);
-        return card;
-    },
-
-    _getStateMajorities(representatives) {
-        const countsByState = {};
-        representatives.forEach((representative) => {
-            const code = representative.state_code;
-            if (!code) {
-                return;
-            }
-            if (!countsByState[code]) {
-                countsByState[code] = {
-                    support: 0,
-                    oppose: 0,
-                    unknown: 0,
-                };
-            }
-            const stance = representative.stance in countsByState[code] ? representative.stance : "unknown";
-            countsByState[code][stance] += 1;
-        });
-
-        return Object.fromEntries(
-            Object.entries(countsByState).map(([code, counts]) => {
-                const entries = Object.entries(counts);
-                const max = Math.max(...entries.map(([, count]) => count));
-                const winners = entries.filter(([, count]) => count === max && count > 0);
-                return [code, winners.length === 1 ? winners[0][0] : "unknown"];
-            })
-        );
+        this._super(...arguments);
     },
 });
