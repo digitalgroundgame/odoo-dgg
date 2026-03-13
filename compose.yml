@@ -9,6 +9,7 @@ services:
       - odoo-web-data:/var/lib/odoo
       - ./local-instance-config:/etc/odoo
       - ./modules:/mnt/extra-addons
+    command: ["odoo", "--dev=all"]
   db:
     image: postgres:16-alpine
     environment:

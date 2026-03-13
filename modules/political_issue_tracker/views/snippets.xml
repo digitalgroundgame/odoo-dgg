@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="s_political_issue_tracker_dashboard" name="Political Issue Dashboard">
-        <section class="s_political_issue_tracker_dashboard o_cc o_cc1"
+        <section class="s_political_issue_tracker_dashboard"
                  data-name="Political Issue Dashboard"
                  data-snippet="s_political_issue_tracker_dashboard"
                  data-issues-endpoint="/political-issue-tracker/issues">
             <div class="container">
                 <div class="s_political_issue_tracker_dashboard__hero">
                     <div class="s_political_issue_tracker_dashboard__hero_copy">
-                        <h2 class="display-5 mb-3">Track issue alignment across your representatives</h2>
+                        <h2 class="display-5 mb-3">Track issue alignment across your representativdsafes - Hello World! From Ted</h2>
                         <p class="lead mb-0">
                             Compare issue positions, understand why each issue matters, and explore support by state.
                         </p>
@@ -35,9 +35,9 @@
                         <div class="s_political_issue_tracker_dashboard__stats" data-role="issue-stats"></div>
                         <div class="s_political_issue_tracker_dashboard__bar" data-role="issue-bar"></div>
                         <div class="s_political_issue_tracker_dashboard__legend">
-                            <span class="s_political_issue_tracker_dashboard__legend_item is-support" data-role="legend-support">Support</span>
-                            <span class="s_political_issue_tracker_dashboard__legend_item is-unknown" data-role="legend-unknown">Unknown</span>
-                            <span class="s_political_issue_tracker_dashboard__legend_item is-oppose" data-role="legend-oppose">Oppose</span>
+                            <span class="s_political_issue_tracker_dashboard__legend_item is-support">Support</span>
+                            <span class="s_political_issue_tracker_dashboard__legend_item is-unknown">Unknown</span>
+                            <span class="s_political_issue_tracker_dashboard__legend_item is-oppose">Oppose</span>
                         </div>
                         <div class="s_political_issue_tracker_dashboard__party_list" data-role="issue-coverage"></div>
                     </div>
@@ -75,6 +75,14 @@
                 </div>
             </div>
         </section>
+    </template>
+
+    <template id="political_issue_tracker_page" name="Political Issue Tracker Page">
+        <t t-call="website.layout">
+            <div id="wrap">
+                <t t-call="political_issue_tracker.s_political_issue_tracker_dashboard"/>
+            </div>
+        </t>
     </template>
 
     <template id="snippets" inherit_id="website.snippets" name="Political Issue Tracker Snippet">

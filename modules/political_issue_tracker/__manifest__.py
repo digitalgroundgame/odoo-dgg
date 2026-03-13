@@ -1,13 +1,12 @@
 {
     "name": "Political Issue Tracker",
     "summary": "Track political issues, representatives, positions, and action steps",
-    "version": "18.0.1.1.0",
+    "version": "18.0.2.0.0",
     "category": "Productivity",
     "author": "DGG Developers",
     "license": "LGPL-3",
     "depends": ["base", "website", "web_editor"],
     "data": [
-        "models/political_issue_models.xml",
         "security/ir.model.access.csv",
         "actions/political_issue_actions.xml",
         "data/political_issue_starter_data.xml",

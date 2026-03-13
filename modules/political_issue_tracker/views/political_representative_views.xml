@@ -1,48 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="view_political_representative_list" model="ir.ui.view">
-        <field name="name">x_political.representative.list</field>
-        <field name="model">x_political.representative</field>
+        <field name="name">political.representative.list</field>
+        <field name="model">political.representative</field>
         <field name="arch" type="xml">
             <list string="Representatives">
-                <field name="x_name"/>
-                <field name="x_party"/>
-                <field name="x_state_id"/>
-                <field name="x_district"/>
+                <field name="name"/>
+                <field name="party"/>
+                <field name="state_id"/>
+                <field name="district"/>
             </list>
         </field>
     </record>
 
     <record id="view_political_representative_form" model="ir.ui.view">
-        <field name="name">x_political.representative.form</field>
-        <field name="model">x_political.representative</field>
+        <field name="name">political.representative.form</field>
+        <field name="model">political.representative</field>
         <field name="arch" type="xml">
             <form string="Representative">
                 <sheet>
                     <group>
-                        <field name="x_name"/>
-                        <field name="x_party"/>
-                        <field name="x_state_id"/>
-                        <field name="x_district" placeholder="e.g. 12 or At-Large"/>
+                        <field name="name"/>
+                        <field name="party"/>
+                        <field name="state_id"/>
+                        <field name="district" placeholder="e.g. 12 or At-Large"/>
                     </group>
                     <notebook>
                         <page string="Issue Positions">
-                            <field name="x_position_ids" mode="list,form">
+                            <field name="position_ids" mode="list,form">
                                 <list>
-                                    <field name="x_issue_id"/>
-                                    <field name="x_stance"/>
-                                    <field name="x_quote"/>
-                                    <field name="x_quote_attribution"/>
+                                    <field name="issue_id"/>
+                                    <field name="stance"/>
+                                    <field name="quote"/>
+                                    <field name="quote_attribution"/>
                                 </list>
                                 <form string="Issue Position">
                                     <sheet>
                                         <group>
-                                            <field name="x_issue_id"/>
-                                            <field name="x_stance"/>
-                                            <field name="x_quote_attribution"/>
+                                            <field name="issue_id"/>
+                                            <field name="stance"/>
+                                            <field name="quote_attribution"/>
                                         </group>
                                         <group>
-                                            <field name="x_quote"/>
+                                            <field name="quote"/>
                                         </group>
                                     </sheet>
                                 </form>
