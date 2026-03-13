@@ -106,6 +106,18 @@ The compose stack runs with `--dev=all`:
 
 For snippet/page development, keep XML templates minimal (just a mount point) and build the UI in Owl JS — this way layout changes hot-reload without needing `-u`.
 
+**Important:** `--dev=xml` does NOT hot-reload templates that have been saved through the website builder. Once a page containing a snippet is saved, Odoo copies the template HTML into the database and ignores the file on disk until the next module upgrade.
+
+## Testing snippets during development
+
+To work around the website builder caching problem, every snippet should have a **controller route** under `/testing/...` that renders the snippet template directly via `t-call`. Controller-rendered pages are never saved through the website builder, so `--dev=xml` reads the template from disk on every request.
+
+- Define a controller route like `/testing/<module-name>` that calls `request.render()` with a page template
+- The page template should use `t-call="website.layout"` and `t-call` the snippet template inside it
+- This gives you a live-reloading preview identical to the snippet, without the builder's database caching
+
+Use this route for all iterative development. The snippet itself still works normally when dragged into pages via the website builder.
+
 #### JS translation support
 
 If a component renders user-facing text from JS, use the standard translation helper:
