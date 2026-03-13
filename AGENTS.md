@@ -1,10 +1,56 @@
-This repository is for developing odoo importable modules. Modules can be apps, themes or blocks / snippets.
+This repository is for developing standard Odoo 18 Python modules. We self-host on Hetzner using the official `odoo:18` Docker image.
+
+## Frontend JS: prefer Owl
+
+Build frontend components as **Owl components**, not legacy `publicWidget` widgets. Use `publicWidget` only as a thin mount bridge to detect DOM elements and mount Owl components into them.
+
+Owl documentation: https://github.com/odoo/owl/blob/master/doc/readme.md
+
+Key references:
+- [Components](https://github.com/odoo/owl/blob/master/doc/reference/component.md) - `Component`, `setup`, lifecycle hooks
+- [Templates (QWeb)](https://github.com/odoo/owl/blob/master/doc/reference/templates.md) - `xml` inline templates, `t-if`, `t-foreach`, `t-on-*`, `t-esc`, `t-out`
+- [Reactivity](https://github.com/odoo/owl/blob/master/doc/reference/reactivity.md) - `useState`, reactive objects
+- [App / mount](https://github.com/odoo/owl/blob/master/doc/reference/app.md) - `mount()` helper
+- [Hooks](https://github.com/odoo/owl/blob/master/doc/reference/hooks.md) - `useRef`, `useEffect`, `useExternalListener`
+
+Pattern for mounting Owl on public website pages:
+
+```js
+import { Component, xml, useState, onWillStart, markup } from "@odoo/owl";
+import publicWidget from "@web/legacy/js/public/public_widget";
+import { rpc } from "@web/core/network/rpc";
+
+class MyComponent extends Component {
+    static template = xml`<div>...</div>`;
+    setup() {
+        this.state = useState({ ... });
+        onWillStart(async () => { /* load data */ });
+    }
+}
+
+publicWidget.registry.MyWidget = publicWidget.Widget.extend({
+    selector: ".my-selector",
+    async start() {
+        await this._super(...arguments);
+        const { mount: owlMount } = owl;
+        this.owlApp = await owlMount(MyComponent, this.el, {
+            props: { ... },
+        });
+    },
+    destroy() {
+        if (this.owlApp) this.owlApp.destroy();
+        this._super(...arguments);
+    },
+});
+```
+
+Use `markup()` to mark HTML strings as safe for `t-out` rendering.
 
 ## Develop modules
 
-Develop for odoo version 18
+Develop for odoo version 18.
 
-put modules in separate folders in modules/
+Put modules in separate folders in modules/
 
 docs/ has help for building modules.
 
@@ -47,11 +93,22 @@ If the change only adds a brand new module that is not installed yet, refresh th
 
 Do not stop after editing files if the user asked for a working change. In this repo, updating the live Odoo instance is part of completing the task.
 
+## Hot-reload behavior
+
+The compose stack runs with `--dev=all`:
+
+| Change type | Hot-reloads? | Action needed |
+|---|---|---|
+| Python `.py` code | Yes | Auto-restarts |
+| JS / SCSS assets | Yes | Regenerated on request |
+| XML views/data | No | Module upgrade + restart |
+| New model fields / manifest | No | Module upgrade + restart |
+
+For snippet/page development, keep XML templates minimal (just a mount point) and build the UI in Owl JS — this way layout changes hot-reload without needing `-u`.
+
 #### JS translation support
 
-If a snippet uses JavaScript and renders user-facing text from JS, that text must be made available for Odoo translation extraction.
-
-For Odoo 18 snippet JS, use the standard JS translation helper:
+If a component renders user-facing text from JS, use the standard translation helper:
 
 - Add `import { _t } from "@web/core/l10n/translation";`
 - Wrap user-facing JS strings in `_t(...)`
