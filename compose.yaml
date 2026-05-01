@@ -10,6 +10,8 @@ services:
       - PASSWORD=$SERVICE_PASSWORD_POSTGRES
     volumes:
       - "odoo-web-data:/var/lib/odoo"
+    networks:
+      - coolify
     healthcheck:
       test:
         - CMD
