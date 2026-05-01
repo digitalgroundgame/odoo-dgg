@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile
     environment:
       - SERVICE_URL_ODOO_8069
-      - HOST=postgresql
+      - HOST=$POSTGRES_HOST
       - USER=$SERVICE_USER_POSTGRES
       - PASSWORD=$SERVICE_PASSWORD_POSTGRES
     volumes:
@@ -22,21 +22,6 @@ services:
     labels:
       - 'traefik.http.middlewares.www-to-non-www.redirectregex.regex=^https?://www\.(.*)'
       - "traefik.http.middlewares.www-to-non-www.redirectregex.replacement=https://$1"
-  postgresql:
-    image: "postgres:16-alpine"
-    volumes:
-      - "postgresql-data:/var/lib/postgresql/data"
-    environment:
-      - POSTGRES_USER=$SERVICE_USER_POSTGRES
-      - POSTGRES_PASSWORD=$SERVICE_PASSWORD_POSTGRES
-      - POSTGRES_DB=postgres
-    healthcheck:
-      test:
-        - CMD-SHELL
-        - "pg_isready -U $${POSTGRES_USER} -d postgres"
-      interval: 5s
-      timeout: 20s
-      retries: 10
 
 volumes:
   odoo-web-data:
