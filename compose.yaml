@@ -22,7 +22,9 @@ services:
     labels:
       - 'traefik.http.middlewares.www-to-non-www.redirectregex.regex=^https?://www\.(.*)'
       - "traefik.http.middlewares.www-to-non-www.redirectregex.replacement=https://$1"
-
+networks:
+  coolify:
+    external: true
 volumes:
   odoo-web-data:
   postgresql-data:
