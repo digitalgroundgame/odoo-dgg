@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_political_issue_user,access.political.issue.user,model_political_issue,base.group_user,1,1,1,1
+access_political_issue_action_user,access.political.issue.action.user,model_political_issue_action,base.group_user,1,1,1,1
+access_political_representative_user,access.political.representative.user,model_political_representative,base.group_user,1,1,1,1
+access_political_issue_position_user,access.political.issue.position.user,model_political_issue_position,base.group_user,1,1,1,1
