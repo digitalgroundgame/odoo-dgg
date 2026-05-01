@@ -2,7 +2,7 @@
 
 Use this guide first, if something is unclear check online docs.
 
-This guide covers the repo-specific patterns for building importable Odoo 18 modules in this repository, especially:
+This guide covers the repo-specific patterns for building Odoo 18 modules in this repository, especially:
 
 - apps with XML-defined custom models
 - website blocks and snippets

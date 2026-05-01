@@ -1,6 +1,8 @@
 services:
   odoo:
-    image: "odoo:18"
+    build:
+      context: .
+      dockerfile: Dockerfile
     environment:
       - SERVICE_URL_ODOO_8069
       - HOST=postgresql
@@ -8,7 +10,6 @@ services:
       - PASSWORD=$SERVICE_PASSWORD_POSTGRES
     volumes:
       - "odoo-web-data:/var/lib/odoo"
-      - "odoo-extra-addons:/mnt/extra-addons"
     healthcheck:
       test:
         - CMD
@@ -36,3 +37,7 @@ services:
       interval: 5s
       timeout: 20s
       retries: 10
+
+volumes:
+  odoo-web-data:
+  postgresql-data:
