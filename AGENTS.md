@@ -8,6 +8,25 @@ put modules in separate folders in modules/
 
 docs/ has help for building modules.
 
+## Website Builder embeds
+
+The `embeds/` folder contains standalone HTML fragments for pasting into Odoo Website Builder Embed Code blocks. These files are not Odoo modules and do not need the Docker module upgrade workflow after edits.
+
+To preview locally, serve the `embeds/` folder and open the previewer:
+
+```sh
+cd embeds
+python3 -m http.server 8097
+```
+
+Then open `http://localhost:8097/previewer.html`.
+
+Embed implementation notes:
+
+- Keep CSS scoped under an embed-specific root class so Odoo Website Builder styles do not override the embed layout.
+- Keep embeds self-contained unless there is a clear reason to depend on repo or Odoo module assets.
+- Use the local previewer to check responsive layout before pasting an embed into Odoo.
+
 ## Update the running local instance
 
 After changing a module, apply it to the live local Odoo instance instead of only editing files on disk.

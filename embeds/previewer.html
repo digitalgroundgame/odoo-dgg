@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DGG Embed Previewer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      color-scheme: light;
+      --bg: #f4f6f8;
+      --panel: #ffffff;
+      --text: #172033;
+      --muted: #667085;
+      --line: #d8dee8;
+      --active: #163b5c;
+      --active-text: #ffffff;
+      --shadow: 0 12px 34px rgba(24, 39, 75, 0.12);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .previewer-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .previewer-header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 24px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .previewer-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 18px;
+      line-height: 1.2;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .previewer-meta {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .tab-button {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #f9fafb;
+      color: #344054;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-button[aria-selected="true"] {
+      border-color: var(--active);
+      background: var(--active);
+      color: var(--active-text);
+    }
+
+    .previewer-main {
+      padding: 22px 24px 28px;
+      min-width: 0;
+    }
+
+    .frame-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .frame-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 42px;
+      padding: 0 12px 0 14px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .frame-path {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .open-link {
+      color: var(--active);
+      text-decoration: none;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .open-link:hover {
+      text-decoration: underline;
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 1px;
+      min-height: 0;
+      border: 0;
+      background: #ffffff;
+    }
+
+    @media (max-width: 700px) {
+      .previewer-header,
+      .previewer-main {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .previewer-title-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .previewer-meta {
+        white-space: normal;
+      }
+
+      iframe {
+        height: 1px;
+        min-height: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="previewer-shell">
+    <header class="previewer-header">
+      <div class="previewer-title-row">
+        <h1>DGG Embed Previewer</h1>
+        <div class="previewer-meta" id="embedCount"></div>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="Embed previews"></nav>
+    </header>
+
+    <main class="previewer-main">
+      <section class="frame-card" aria-label="Selected embed preview">
+        <div class="frame-toolbar">
+          <div class="frame-path" id="framePath"></div>
+          <a class="open-link" id="openLink" href="#" target="_blank" rel="noopener">Open embed</a>
+        </div>
+        <iframe id="previewFrame" title="Embed preview"></iframe>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const embeds = [
+      {
+        id: 'dgg-northeast-map',
+        label: 'Northeast Map',
+        path: './dgg-northeast-map-embed.html'
+      },
+      {
+        id: 'dgg-west-map',
+        label: 'West Map',
+        path: './dgg-west-map-embed.html'
+      },
+      {
+        id: 'dgg-midwest-map',
+        label: 'Midwest Map',
+        path: './dgg-midwest-map-embed.html'
+      },
+      {
+        id: 'dgg-south-map',
+        label: 'South Map',
+        path: './dgg-south-map-embed.html'
+      }
+    ];
+
+    const tabs = document.getElementById('tabs');
+    const embedCount = document.getElementById('embedCount');
+    const frame = document.getElementById('previewFrame');
+    const framePath = document.getElementById('framePath');
+    const openLink = document.getElementById('openLink');
+    const previewVersion = '2026-05-13-rename-south';
+
+    embedCount.textContent = `${embeds.length} embed${embeds.length === 1 ? '' : 's'}`;
+
+    function resizePreviewFrame() {
+      try {
+        const doc = frame.contentDocument;
+        if (!doc) return;
+
+        const height = Math.max(
+          doc.body ? doc.body.scrollHeight : 0,
+          doc.documentElement ? doc.documentElement.scrollHeight : 0
+        );
+
+        if (height > 0) {
+          frame.style.height = `${height}px`;
+        }
+      } catch (error) {
+        // Cross-origin embeds cannot be measured; keep the CSS fallback height.
+      }
+    }
+
+    frame.addEventListener('load', () => {
+      resizePreviewFrame();
+      setTimeout(resizePreviewFrame, 100);
+      setTimeout(resizePreviewFrame, 400);
+    });
+
+    function selectEmbed(embed) {
+      frame.style.height = '1px';
+      frame.src = `${embed.path}?v=${encodeURIComponent(previewVersion)}`;
+      frame.title = `${embed.label} preview`;
+      framePath.textContent = embed.path;
+      openLink.href = embed.path;
+
+      tabs.querySelectorAll('.tab-button').forEach((button) => {
+        button.setAttribute('aria-selected', String(button.dataset.embedId === embed.id));
+      });
+
+      const url = new URL(window.location.href);
+      url.hash = embed.id;
+      history.replaceState(null, '', url);
+    }
+
+    embeds.forEach((embed) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'tab-button';
+      button.dataset.embedId = embed.id;
+      button.setAttribute('role', 'tab');
+      button.setAttribute('aria-selected', 'false');
+      button.textContent = embed.label;
+      button.addEventListener('click', () => selectEmbed(embed));
+      tabs.appendChild(button);
+    });
+
+    const requestedId = window.location.hash.replace(/^#/, '');
+    const initialEmbed = embeds.find((embed) => embed.id === requestedId) || embeds[0];
+    selectEmbed(initialEmbed);
+  </script>
+</body>
+</html>
